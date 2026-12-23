@@ -866,7 +866,7 @@ function comb(n,wide){const at=[];let x=0,y=0,row=0;
 const isDark=()=>{const de=document.documentElement;return de.dataset.theme==='dark'||(de.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
 const IMG={}; /* pictures are kept between redraws so ticking a task never makes them flash */
 function hang(){const night=isDark();document.querySelectorAll('[data-img]').forEach((el,i)=>{const k=el.dataset.img,f=k+(night&&!k.endsWith('-eye')?'-night':''),key=f+'|'+el.parentElement.className;
-  let im=IMG[key];if(!im){im=IMG[key]=new Image();im.alt='';im.decoding='async';im.draggable=false;im.onerror=()=>{im.style.visibility='hidden'};im.src='img/'+f+'.webp'}
+  let im=IMG[key];if(!im){im=IMG[key]=new Image();im.alt='';if(k.endsWith('-eye')){im.decoding='async';im.loading='lazy'}else{im.decoding='sync';im.fetchPriority='high'}im.draggable=false;im.onerror=()=>{im.style.visibility='hidden'};im.src='img/'+f+'.webp'}
   if(el.firstChild!==im)el.replaceChildren(im)})}
 new MutationObserver(hang).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',hang);
