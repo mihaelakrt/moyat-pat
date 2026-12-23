@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Моят път до юни</title>
+<meta name="description" content="Подготовка за матури и изпити: всяка цел е стая в апартамент.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e7a5b">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="app.webmanifest">
+<meta property="og:title" content="Моят път до юни">
+<meta property="og:description" content="Всяка цел е стая в апартамент.">
+<meta property="og:image" content="https://mihaelakrt.github.io/moyat-pat/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and motivating, calm enough to study beside
+   IDEA your study goals as rooms of a finished dream penthouse above the city
+   PICTURE seven rooms rendered in Blender (files in img/), cut open and stacked like a honeycomb; lamps on at night in dark mode
+   COLOUR oak, marble, brass and glass in the scene; emerald for actions; each subject's own colour on its room
+   TYPE Manrope for titles and figures + Inter for text (both Cyrillic)
+   LAYOUT laptop: apartment 2-3-2 with the countdown in its corner, stats bar, photo strip, then road, timer | routine; phone: 1-2-1-2-1 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#16181d,#eef0f3);--mute:light-dark(#687080,#9aa1ad);--line:light-dark(#e7e9ed,#2a2d34);--soft:light-dark(#f3f4f6,#1b1d22);--card:light-dark(#ffffff,#16181c);--hero:light-dark(#eef6f2,#0f1d18);--pri:light-dark(#0e7a5b,#5fd0a6);--prit:light-dark(#ffffff,#0b1f18);--acc:light-dark(#ea5f2f,#ff8a5c);--sh:light-dark(0 1px 2px #1018280a,0 1px 2px #0000)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;font-feature-settings:"locl" 0 !important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,3.6vw,40px);font-weight:800;text-wrap:balance}
+h2{font-size:18px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+a{color:var(--pri)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--pri);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px 16px;padding:10px max(4vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font:800 17px Manrope,sans-serif;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.tabs{display:flex;gap:2px;padding:4px;background:var(--soft);border-radius:999px;overflow-x:auto;scrollbar-width:none;margin:0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14.5px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0000001f}
+.sync{font-size:13px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pri)}
+.sync[data-s=local]::before,.sync[data-s=slow]::before{background:#e0a100}
+.sync[data-s=err]::before{background:var(--acc)}
+.sync[data-s=load]::before{background:var(--line)}
+@media(max-width:760px){.top{flex-wrap:wrap}.tabs{order:3;flex-basis:100%;margin:0}.sync{margin-left:auto}}
+.in{max-width:1180px;margin:0 auto}
+.house{position:relative;padding:22px max(3vw,12px) 30px;background:linear-gradient(180deg,light-dark(#a9cbe8,#070a16) 0%,light-dark(#d9e4ea,#12162b) 52%,light-dark(#f4e3cd,#272338) 100%);overflow:hidden}
+.comb{position:relative;margin:0 auto;width:min(100%,1180px,calc((100vh - 120px)*1.58));min-width:min(100%,640px)}
+.hx{position:absolute;display:block;pointer-events:none;text-decoration:none;color:var(--ink)}
+.hx .pic{display:block;aspect-ratio:9.404/7.654;clip-path:polygon(0 32.2%,48.1% 0,100% 34.7%,100% 67.8%,51.9% 100%,0 65.3%);pointer-events:auto;transition:transform .35s cubic-bezier(.2,.8,.3,1),filter .35s;background:light-dark(#dcebf7,#16203f)}
+.pic img,.shot img,.rhero img{display:block;width:100%;height:100%;object-fit:cover}
+.hx:hover,.hx:focus-visible{z-index:3;outline:none}
+.hx:hover .pic,.hx:focus-visible .pic{transform:translateY(-2%) scale(1.045);filter:brightness(1.07) saturate(1.05)}
+.rl{position:absolute;z-index:2;left:51.5%;top:82%;transform:translate(-50%,-50%);pointer-events:auto;display:flex;gap:6px;align-items:center;padding:5px 11px 5px 9px;border-radius:999px;background:color-mix(in srgb,var(--card) 93%,transparent);box-shadow:0 2px 10px #0000002e;font-size:14px;font-weight:600;white-space:nowrap}
+.rl::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.rl b{font:800 14px Manrope,sans-serif}
+.hx:hover .rl,.hx:focus-visible .rl{box-shadow:0 0 0 2.5px var(--c),0 4px 14px #0000003a}
+.hcd{position:absolute;left:max(3vw,16px);top:20px;z-index:4;padding:14px 18px 15px;border-radius:20px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 4px 20px #0000001a;width:220px}
+@media(max-width:1180px){.hcd{position:static;width:auto;max-width:620px;margin:0 auto 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center}.hcd .lbl{grid-column:2;align-self:end}.hcd .big{grid-column:1;grid-row:1/3;margin:0}.hcd .hsub{grid-column:2;align-self:start}}
+@media(max-width:560px){.rl{font-size:12px;padding:3px 8px 3px 7px;gap:4px}.rl b{font-size:12px}.rl::before{width:7px;height:7px}.house{padding-bottom:20px}}
+@media(prefers-reduced-motion:reduce){.hx .pic,.shot img{transition:none}}
+.lbl{font-size:14px;color:var(--mute);font-weight:500}
+.big{font:800 clamp(54px,6vw,84px)/.9 Manrope,sans-serif;letter-spacing:-.05em;color:var(--pri);margin:4px 0 6px}
+.hsub{font-size:16px}
+.hsub b{font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri);margin-left:6px;vertical-align:2px}
+.hbar{background:var(--hero);padding:16px max(4vw,16px) 4px}
+.hbar .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.hstats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--card);border-radius:18px;padding:10px 16px;min-width:104px;box-shadow:var(--sh);border:1px solid light-dark(transparent,var(--line))}
+.stat .num{display:block;font-size:26px;font-weight:800;margin-top:2px}
+.stat small{color:var(--mute);font-size:13px}
+.stat.st .num{color:var(--acc)}
+.unl{font-size:14.5px;max-width:560px}
+.unl b{font-weight:600}
+.rooms{display:flex;gap:14px;overflow-x:auto;padding:14px max(4vw,16px) 22px;background:var(--hero);scrollbar-width:thin;scroll-snap-type:x proximity;scroll-padding-inline:max(4vw,16px)}
+.shot{flex:none;width:clamp(230px,24vw,310px);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--card);text-decoration:none;color:inherit;border:1px solid var(--line);box-shadow:var(--sh)}
+.shot>span:first-child{display:block;aspect-ratio:16/10;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,var(--card))}
+.shot img{transition:transform .5s}
+.shot:hover img{transform:scale(1.05)}
+.shot:hover{border-color:var(--c)}
+.shot .cap{display:flex;gap:10px;align-items:center;padding:9px 12px}
+.shot b{display:block;font-weight:600;font-size:15px}
+.shot small{color:var(--mute);font-size:13px}
+.now3{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.now3 a{display:block;height:100%;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);color:inherit;text-decoration:none}
+.now3 a:hover{border-color:var(--c)}
+.now3 [data-img]{display:block;aspect-ratio:16/8;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,var(--card))}
+.now3 img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.now3 .tx{display:grid;gap:4px;padding:14px 16px 16px;font-size:15px}
+.now3 b{font:800 20px Manrope,sans-serif;letter-spacing:-.02em}
+.pace{list-style:none;margin:0;padding:0;display:grid;gap:0 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.pace li{padding:14px 0;border-top:1px solid var(--line)}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pace dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 6px}
+.pace dt{font-size:13px;color:var(--mute)}
+.pace dd{margin:0;font-weight:600;font-size:15px}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.pill[data-k=ok]::before,.pill[data-k=done]::before{content:"✓ ";color:var(--pri)}
+.pill[data-k=slow]::before{content:"! ";color:var(--acc)}
+.al .bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.6em}
+.al .bar b{text-align:right}
+.cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end}
+.cols div{display:grid;justify-items:center;gap:4px;font-size:12.5px;text-align:center}
+.cols i{display:block;width:min(100%,24px);min-height:2px;border-radius:4px 4px 0 0;background:var(--pri)}
+.cols small{color:var(--mute);font-size:12.5px}
+.rhero{position:relative;height:clamp(260px,46vw,600px);background:color-mix(in srgb,var(--c) 30%,var(--card));overflow:hidden}
+.rhero>span{position:absolute;inset:0}
+.rhero img{object-position:50% 62%}
+.rhero .back{position:absolute;left:max(4vw,16px);top:16px;margin:0;padding:9px 16px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;box-shadow:0 2px 12px #0003}
+.rhero+.wrap{padding-top:0}
+.rhero+.wrap .rhead{position:relative;z-index:2;margin-top:-46px;padding:18px 22px;border-radius:22px;background:var(--card);box-shadow:0 6px 26px #0000001f;border:1px solid var(--line)}
+@media(max-width:700px){.stat{flex:1;min-width:0}.stat .num{font-size:22px}.hstats{width:100%}}
+.road{position:relative;height:190px}
+.road svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.road text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.road .rm{fill:var(--mute);font-weight:500}
+.rlist{display:none;list-style:none;margin:6px 0 0;padding:0}
+.rlist li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.rlist b{font:800 20px Manrope,sans-serif;text-align:right;white-space:nowrap;color:var(--c)}
+.rlist small{color:var(--mute)}
+@media(max-width:620px){.road{display:none}.rlist{display:block}}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 72px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--sh);border:1px solid var(--line)}
+.card>h2{margin-bottom:14px}
+.side{display:grid;gap:18px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:38px;display:inline-flex;gap:7px;align-items:center}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);color:#fff}
+.chip[aria-pressed=true]::before{background:#fff}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.timer{display:grid;gap:16px}
+.ring{position:relative;width:min(100%,270px);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .trk{fill:none;stroke:var(--soft);stroke-width:10}
+.ring .arc{fill:none;stroke:var(--c,var(--pri));stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .5s linear}
+.tt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px}
+.tt .num{font-size:clamp(46px,8vw,60px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.tt span{font-size:14px;color:var(--mute);max-width:180px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 16px;font-weight:600;min-height:44px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--prit);min-width:140px}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px;border-radius:11px}
+.btn[aria-pressed=true]{border-color:var(--pri);color:var(--pri)}
+.ghost{border:0;background:none;color:var(--mute);min-width:36px;min-height:36px;border-radius:10px;font-size:17px;line-height:1}
+.ghost:hover{background:var(--soft);color:var(--ink)}
+.ghost.on{color:#e3a008}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;font-size:16px;min-height:44px;max-width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
+form.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+form.f input[type=text]{flex:1 1 180px}
+summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--mute);font-size:15px}
+summary:hover{color:var(--ink)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .tr{position:relative;height:10px;background:var(--soft);border-radius:6px}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--c,var(--pri));border-radius:6px}
+.bar .tr u{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink);opacity:.5}
+.bar b{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:3.6em;font-weight:600}
+.bar.weak{color:var(--acc);font-weight:600}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:4px 0 12px;max-width:380px}
+.heat i{aspect-ratio:1;border-radius:5px;background:var(--soft)}
+.heat i[data-l="1"]{background:color-mix(in srgb,var(--pri) 28%,var(--soft))}
+.heat i[data-l="2"]{background:color-mix(in srgb,var(--pri) 50%,var(--soft))}
+.heat i[data-l="3"]{background:color-mix(in srgb,var(--pri) 75%,var(--soft))}
+.heat i[data-l="4"]{background:var(--pri)}
+.heat i.now{outline:2px solid var(--acc);outline-offset:1px}
+.quote{background:var(--hero);border-color:transparent;box-shadow:none}
+.quote blockquote{margin:0 0 12px;font:600 19px/1.45 Manrope,sans-serif;letter-spacing:-.01em;text-wrap:pretty}
+.quote cite{font-style:normal;color:var(--mute);font-size:14px}
+.quote .ghost{font-size:14px;width:auto;padding:0 10px;margin-left:auto;color:var(--pri);font-weight:600}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.tm{font:700 15px Manrope,sans-serif;white-space:nowrap;min-width:7.2em;font-variant-numeric:tabular-nums}
+.check li{gap:2px;padding:6px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;flex:1;cursor:pointer;padding:3px 0}
+.check label span{display:grid;gap:1px}
+.check small{color:var(--mute);font-size:13.5px}
+.check .done span{color:var(--mute)}
+.ck{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c,var(--pri)) 55%,var(--line));background:var(--card);display:grid;place-content:center;cursor:pointer;flex:none;margin:1px 0 0;transition:background .15s}
+.ck::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translate(0,-1px) rotate(45deg);opacity:0}
+.ck:checked{background:var(--c,var(--pri));border-color:var(--c,var(--pri))}
+.ck:checked::after{opacity:1}
+.goals{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
+.goal header{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.goal header h3{flex:1}
+.gtab{width:12px;height:32px;border-radius:6px;background:var(--c);flex:none}
+.cd{font:700 13px Manrope,sans-serif;color:var(--c);white-space:nowrap;background:color-mix(in srgb,var(--c) 12%,transparent);padding:4px 10px;border-radius:999px}
+.tn{display:grid;gap:4px;margin:0 0 12px;font-size:15px}
+.tn div{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px}
+.tn dt{color:var(--mute)}
+.tn dd{margin:0}
+.prog{height:8px;background:var(--soft);border-radius:4px;margin:6px 0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--c,var(--pri));border-radius:4px}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.ef{display:grid;gap:10px;margin-top:8px}
+.ef label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.danger{color:var(--acc)}
+.lnk{font-size:14px;font-weight:600;text-decoration:none}
+.week{display:grid;gap:12px;grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:1100px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.week{grid-template-columns:minmax(0,1fr)}}
+.day{background:var(--soft);border-radius:18px;padding:14px;min-height:120px}
+.day.today{background:var(--hero);box-shadow:inset 0 0 0 2px var(--pri)}
+.day h3{font-size:15px;margin-bottom:8px}
+.blk{background:var(--card);border-radius:12px;padding:8px 6px 8px 12px;margin-top:6px;display:flex;gap:4px;align-items:flex-start;font-size:14px;box-shadow:inset 4px 0 0 var(--c)}
+.blk div{flex:1}
+.blk b{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ttl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:22px}
+.res{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.sec{margin-top:30px}
+.sec>h2{margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.ms{display:grid;gap:8px}
+.msr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:8px;align-items:center}
+@media(max-width:700px){.msr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.msr input[type=text]{grid-column:1/-1}}
+.books{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 14px 14px 18px;background:var(--soft);border-radius:16px;box-shadow:inset 4px 0 0 var(--c)}
+.bk .prog{grid-column:1/-1;margin:0;background:var(--card)}
+.bkt{display:grid;gap:2px}
+.bkn{display:flex;gap:4px;align-items:center}
+.cnt{font:800 16px Manrope,sans-serif;white-space:nowrap;min-width:4.4em;text-align:center;font-variant-numeric:tabular-nums}
+.bke{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.bke input[type=text]{flex:1 1 160px}
+.bke p{flex-basis:100%;font-size:13px;color:var(--mute)}
+.rg{position:relative;flex:none}
+.rg span{position:absolute;inset:0;display:grid;place-content:center;font:800 12px Manrope,sans-serif}
+.ktabs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:18px}
+.ktab{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:var(--sh)}
+.ktab b{display:block;font:700 16px Manrope,sans-serif}
+.ktab small{color:var(--mute);font-size:13.5px}
+.ktab[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.ktools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:18px}
+.ktools input[type=search]{flex:1 1 240px}
+.tg{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer;white-space:nowrap}
+.ksecs{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}
+.ksh{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.kc{font:700 14px Manrope,sans-serif;color:var(--mute);white-space:nowrap}
+.kall{display:flex;gap:16px;align-items:center;margin-bottom:18px;padding:16px 20px;background:var(--hero);border-radius:20px}
+.kall .num{font-size:34px;font-weight:800;color:var(--c)}
+.kall .prog{flex:1;height:10px;background:var(--card)}
+.back{display:inline-flex;gap:6px;align-items:center;font-weight:600;text-decoration:none;margin-bottom:16px}
+.rhead{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.rhead h1{margin-bottom:6px}
+.empty{padding:16px;background:var(--soft);border-radius:14px;color:var(--mute);font-size:15px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:30;box-shadow:0 8px 28px #0003;max-width:calc(100vw - 32px)}
+#toast button{background:var(--pri);color:var(--prit);border:0;border-radius:10px;padding:8px 12px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.ring .arc,.ck{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><i></i>Моят път</span>
+  <nav class="tabs" aria-label="Изгледи">
+    <a href="#dnes">Апартамент</a><a href="#konspekt">Конспект</a><a href="#celi">Цели</a><a href="#sedmica">Седмица</a><a href="#rezultati">Резултати</a><a href="#analiz">Анализ</a>
+  </nav>
+  <span class="sync" id="sync" data-s="load">Зареждане…</span>
+</header>
+<main id="main"><div class="wrap"><p class="mute">Зареждане…</p></div></main>
+<div id="toast" role="status"><span id="tmsg"></span><button id="tundo" type="button">Върни</button></div>
+<script>window.MP_SITE=1;try{navigator.storage.persist()}catch(e){}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#64748b';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const today=()=>ymd(new Date());
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const MON=['яну','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек'];
+const DOW=['Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота','Неделя'];
+const fmt=s=>{if(!s)return 'без дата';const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]};
+const dni=n=>n===1?'1 ден':n+' дни';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const dowOf=s=>(pd(s).getDay()+6)%7;
+const hm=m=>{m=Math.round(m);return m>=60?(Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'')):m+' мин'};
+const toMin=t=>{const [h,m]=String(t||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const pc=p=>Math.round(p*100);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Q=[
+ ['Образованието е най-мощното оръжие, с което можеш да промениш света.','Нелсън Мандела'],
+ ['Животът е като карането на колело. За да пазиш равновесие, трябва да продължаваш да се движиш.','Алберт Айнщайн'],
+ ['Нищо в живота не бива да ни плаши. То трябва само да бъде разбрано.','Мария Кюри'],
+ ['Пътят от хиляда мили започва с една стъпка.','Лао Дзъ'],
+ ['Виждаме съвсем малко напред, но виждаме много неща, които трябва да бъдат свършени.','Алън Тюринг'],
+ ['Аналитичната машина тъче алгебрични шарки, както жакардовият стан тъче цветя и листа.','Ада Лъвлейс'],
+ ['Най-добрият начин да предскажеш бъдещето е да го изобретиш.','Алън Кей'],
+ ['Математиката е изкуството да даваш едно и също име на различни неща.','Анри Поанкаре'],
+ ['Първият принцип е да не заблуждаваш себе си, а ти си най-лесният човек за заблуждаване.','Ричард Файнман'],
+ ['Единственият начин да вършиш страхотна работа е да обичаш това, което правиш.','Стив Джобс'],
+ ['Ние сме това, което правим постоянно. Съвършенството не е действие, а навик.','Уил Дюрант'],
+ ['Корените на образованието са горчиви, но плодовете му са сладки.','Аристотел'],
+ ['Времето е в нас и ние сме във времето; то нас обръща и ние него обръщаме.','Васил Левски'],
+ ['Трябва да вярваме, че сме надарени за нещо и че това нещо трябва да бъде постигнато.','Мария Кюри'],
+ ['Не защото нещата са трудни, не се осмеляваме; трудни са, защото не се осмеляваме.','Сенека']
+];
+
+/* ---------- storage: db when available, this device otherwise ---------- */
+const C=['goals','items','ms','log','plan','res','books','kon'];
+let S={};C.forEach(c=>S[c]={});
+let db=null,mode='load',pend=[];
+try{const c=JSON.parse(ls('mp-cache')||'null');if(c)C.forEach(k=>{S[k]=c[k]||{}})}catch(e){}
+const cache=()=>ls('mp-cache',JSON.stringify(S));
+const fail=e=>{toast(e&&e.code==='quota_exceeded'?'Базата е пълна: изтрий стари записи.':'Записът не мина. Опитай пак.')};
+function wr(op,c,id,data){
+  if(db){const r=db.collection('app/d/'+c).doc(id);(op==='set'?r.set(data):r.delete()).catch(fail)}
+  else if(mode==='load')pend.push([op,c,id,data]);
+}
+function put(c,id,data){S[c]={...S[c],[id]:data};cache();draw();wr('set',c,id,data)}
+function del(c,id,quiet){const old=S[c][id];const n={...S[c]};delete n[id];S[c]=n;cache();draw();wr('del',c,id);if(!quiet&&old)toast('Изтрито.',()=>put(c,id,old))}
+function setSync(){const el=$('#sync');el.dataset.s=mode;el.textContent={load:'Зареждане…',sync:'Синхронизирано',local:window.MP_SITE?'Записано на това устройство':'Само на това устройство',slow:'Няма връзка с базата',err:'Грешка при връзката'}[mode]}
+async function boot(){
+  let d=null;
+  for(let i=0;i<15&&!window.claude&&!window.mpCloud&&!window.MP_SITE;i++)await new Promise(r=>setTimeout(r,200));
+  try{d=window.claude?await window.claude.use('db'):window.mpCloud?await window.mpCloud.open():null}catch(e){d=null}
+  if(!d){mode='local';pend=[];setSync();
+    if(!Object.keys(S.goals).length)try{const o=await (await fetch('start.json')).json();if(!Object.keys(S.goals).length){S=load(o);cache()}}catch(e){}
+    draw();return}
+  db=d;pend.forEach(p=>wr(...p));pend=[];
+  let got=0;
+  const timer=setTimeout(()=>{if(mode==='load'){mode='slow';setSync()}},10000);
+  C.forEach((c,i)=>db.collection('app/d/'+c).onSnapshot(s=>{
+    S[c]=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
+    if(!s.metadata.fromCache){got|=1<<i;if(got===(1<<C.length)-1&&mode!=='sync'){clearTimeout(timer);mode='sync';setSync()}}
+    cache();draw();
+  },()=>{clearTimeout(timer);mode='err';setSync()}));
+}
+/* ---------- moving progress to another device: a short code or a file ---------- */
+const load=o=>{const n={};C.forEach(c=>{n[c]={};for(const [id,d] of Object.entries((o&&o[c])||{}))if(d&&typeof d==='object'&&!Array.isArray(d))n[c][id]=d});if(!Object.keys(n.goals).length)throw new Error('empty');return n};
+function swap(n){const o=S;S=n;cache();draw();C.forEach(c=>{Object.keys(o[c]).forEach(id=>{if(!n[c][id])wr('del',c,id)});Object.entries(n[c]).forEach(([id,d])=>{if(JSON.stringify(o[c][id])!==JSON.stringify(d))wr('set',c,id,d)})})}
+async function pack(){const b=new Uint8Array(await new Response(new Blob([JSON.stringify(S)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let t='';b.forEach(x=>{t+=String.fromCharCode(x)});return 'MP1:'+btoa(t)}
+async function unpack(t){t=t.replace(/\s+/g,'');if(!t.startsWith('MP1:'))throw new Error('format');const b=Uint8Array.from(atob(t.slice(4)),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+async function bring(t){const old=S;let n;try{n=load(await unpack(t))}catch(e){toast('Кодът не е пълен. Копирай го пак от другото устройство.');return}
+  swap(n);toast('Прогресът е пренесен.',()=>swap(old))}
+let tUndo=null,tHide=0;
+function toast(msg,fn){$('#tmsg').textContent=msg;$('#tundo').style.display=fn?'':'none';tUndo=fn||null;$('#toast').style.display='flex';clearTimeout(tHide);tHide=setTimeout(()=>{$('#toast').style.display='none'},6000)}
+$('#tundo').addEventListener('click',()=>{if(tUndo)tUndo();tUndo=null;$('#toast').style.display='none'});
+
+/* ---------- derived data ---------- */
+const goals=()=>Object.entries(S.goals).map(([id,g])=>({id,...g})).sort((a,b)=>(a.order||0)-(b.order||0));
+const G=id=>S.goals[id]?{id,...S.goals[id]}:{id:'',name:'Общо',short:'Общо',color:'#64748b'};
+const msAll=()=>Object.entries(S.ms).map(([id,m])=>({id,...m})).filter(m=>m.day).sort((a,b)=>a.day<b.day?-1:1);
+const upcoming=()=>{const t=today();return msAll().filter(m=>(m.end||m.day)>=t)};
+const items=g=>Object.entries(S.items).map(([id,x])=>({id,...x})).filter(x=>x.g===g).sort((a,b)=>(a.order||0)-(b.order||0));
+const kons=s=>Object.entries(S.kon).map(([id,k])=>({id,...k})).filter(k=>s?k.s===s:S.goals[k.s]).sort((a,b)=>(a.so||0)-(b.so||0)||(a.order||0)-(b.order||0));
+const kSubs=()=>goals().filter(g=>Object.values(S.kon).some(k=>k.s===g.id));
+const byDay=()=>{const m={};Object.values(S.log).forEach(l=>{m[l.day]=(m[l.day]||0)+(+l.min||0)});return m};
+function streak(m){const d=new Date();if(!m[ymd(d)])d.setDate(d.getDate()-1);let n=0;while(m[ymd(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function best(m){const ds=Object.keys(m).filter(k=>m[k]>0).sort();let b=0,run=0,prev=null;ds.forEach(k=>{run=prev&&diff(prev,k)===1?run+1:1;b=Math.max(b,run);prev=k});return b}
+const minsBy=(from,to)=>{const r={};Object.values(S.log).forEach(l=>{if(l.day>=from&&l.day<=to)r[l.g]=(r[l.g]||0)+(+l.min||0)});return r};
+const weekStart=()=>{const d=new Date();d.setDate(d.getDate()-dowOf(today()));return ymd(d)};
+const cdText=m=>{const d=diff(today(),m.day);if(d>0)return 'след '+dni(d);if(d===0)return 'днес';return 'тече'};
+const goalOpts=(sel,withNone)=>(withNone?`<option value="">Общо</option>`:'')+goals().map(g=>`<option value="${esc(g.id)}"${g.id===sel?' selected':''}>${esc(g.name)}</option>`).join('');
+const ringSvg=(p,c,sz)=>`<span class="rg" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 36 36" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--soft)" stroke-width="4.5"/>${p>0?`<circle cx="18" cy="18" r="15" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(100,p)} 100" transform="rotate(-90 18 18)"/>`:''}</svg><span>${p}%</span></span>`;
+const books=g=>Object.entries(S.books).map(([id,b])=>({id,...b})).filter(b=>g?b.g===g:S.goals[b.g]).sort((a,b)=>(G(a.g).order||0)-(G(b.g).order||0)||(a.order||0)-(b.order||0));
+const bookRow=b=>{const g=G(b.g),tot=+b.total||0,dn=+b.done||0,left=tot-dn,nx=upcoming().find(m=>m.g===b.g),u=b.unit||'теми';
+  let pace='';if(tot&&left<=0)pace='готово';else if(tot&&nx){const d=Math.max(1,diff(today(),nx.day));pace='≈ '+(left/(d/7)).toFixed(1).replace('.',',')+' '+u+' седмично до '+(nx.s||nx.label)}else if(!tot)pace='въведи броя в „Цели“';
+  return `<div class="bk" style="--c:${col(g.color)}"><div class="bkt"><b>${esc(b.title)}</b><span class="small mute">${esc(g.short||g.name)}${b.pub?' · '+esc(b.pub):''}${pace?' · '+esc(pace):''}</span></div>
+   <div class="bkn"><button type="button" class="ghost" data-act="bk-" data-id="${esc(b.id)}" aria-label="Едно назад">−</button><span class="cnt">${dn}${tot?' / '+tot:''}</span><button type="button" class="btn sm" data-act="bk+" data-id="${esc(b.id)}" aria-label="Още едно готово">+1</button></div>
+   <div class="prog"><i style="width:${tot?Math.min(100,dn/tot*100):0}%"></i></div></div>`};
+const krow=(k,tagG)=>`<li${k.done?' class="done"':''} style="--c:${col(G(k.s).color)}"><label><input type="checkbox" class="ck" data-act="kd" data-id="${esc(k.id)}"${k.done?' checked':''}><span><span>${esc(k.t)}</span>${k.sub||tagG?`<small>${esc(k.sub||'')}${tagG?(k.sub?' · ':'')+esc(G(k.s).short)+' · '+esc(k.sec):''}</small>`:''}</span></label><button type="button" class="ghost${k.star?' on':''}" data-act="kstar" data-id="${esc(k.id)}" aria-pressed="${!!k.star}" aria-label="Трудна тема" title="Трудна: покажи във Фокус">★</button>${tagG?'':`<button type="button" class="ghost" data-act="xk" data-id="${esc(k.id)}" aria-label="Изтрий">×</button>`}</li>`;
+const kCard=(g,sec,it,vis,i)=>{const d=it.filter(k=>k.done).length;return `<section class="card" style="--c:${col(g.color)}"><div class="ksh"><h2>${esc(sec)}</h2><span class="kc">${d} / ${it.length}</span></div><div class="prog"><i style="width:${pct(d,it.length)}%"></i></div>
+  <ul class="list check" style="margin-top:6px">${vis.map(k=>krow(k,false)).join('')||'<li class="mute small">Всичко тук е научено.</li>'}</ul>
+  <form class="f" data-form="kt" data-g="${esc(g.id)}" data-sec="${esc(sec)}" style="margin-top:8px"><input type="text" id="kt-${esc(g.id)}-${i}" placeholder="Добави тема" aria-label="Нова тема в ${esc(sec)}"><button class="btn sm">Добави</button></form></section>`};
+const taskList=g=>`<ul class="list check" style="margin-top:8px">${items(g.id).map(x=>`<li${x.done?' class="done"':''}><label${x.done?' class="done"':''}><input type="checkbox" class="ck" data-act="it" data-id="${esc(x.id)}"${x.done?' checked':''}><span>${esc(x.t)}</span></label><button type="button" class="ghost${x.star?' on':''}" data-act="star" data-id="${esc(x.id)}" aria-label="Трудна задача" aria-pressed="${!!x.star}">★</button><button type="button" class="ghost" data-act="xi" data-id="${esc(x.id)}" aria-label="Изтрий">×</button></li>`).join('')}</ul>
+  <form class="f" data-form="item" data-g="${esc(g.id)}" style="margin-top:8px"><input type="text" id="ni-${esc(g.id)}" placeholder="Нова задача" aria-label="Нова задача"><button class="btn sm">Добави</button></form>`;
+
+/* ---------- room progress (shown as %, the apartment itself is always finished) ---------- */
+function roomP(id){let s=0,w=0;const k=kons(id),it=items(id),bk=books(id).filter(b=>+b.total>0);
+  if(k.length){s+=2*k.filter(x=>x.done).length/k.length;w+=2}
+  if(it.length){s+=it.filter(x=>x.done).length/it.length;w++}
+  if(bk.length){const t=bk.reduce((a,b)=>a+(+b.total),0),d=bk.reduce((a,b)=>a+Math.min(+b.done||0,+b.total),0);s+=d/t;w++}
+  return w?s/w:0}
+function hState(){const rooms=goals().map(g=>{const k=kons(g.id);return {id:g.id,short:g.short||g.name,color:col(g.color),p:roomP(g.id),kd:k.filter(x=>x.done).length,kt:k.length}});
+  return {rooms,all:rooms.length?rooms.reduce((a,r)=>a+r.p,0)/rooms.length:0}}
+
+/* ---------- analysis: what is left, how fast it goes, what to do first ---------- */
+const r1=n=>n>=9.95?String(Math.round(n)):n.toFixed(1).replace('.',',').replace(',0','');
+const resAvg=g=>{let v=0,m=0;Object.values(S.res).filter(x=>x.g===g).forEach(x=>(x.parts||[]).forEach(q=>{if(+q.max>0){v+=q.v/q.max;m++}}));return m?v/m*100:null};
+function pace(){const t=today(),back=pd(t);back.setDate(back.getDate()-27);const from=ymd(back),dates=msAll(),last=dates.length?dates[dates.length-1].day:'';
+  return goals().map(g=>{
+    const k=kons(g.id),it=items(g.id),bk=books(g.id).filter(b=>+b.total>0),marks={};
+    [...k,...it].forEach(x=>{if(x.done&&x.doneAt)marks[x.doneAt]=(marks[x.doneAt]||0)+1});
+    bk.forEach(b=>Object.entries(b.h||{}).forEach(([d,n])=>{marks[d]=(marks[d]||0)+n}));
+    const total=k.length+it.length+bk.reduce((a,b)=>a+ +b.total,0),done=k.filter(x=>x.done).length+it.filter(x=>x.done).length+bk.reduce((a,b)=>a+Math.min(+b.total,+b.done||0),0),left=total-done;
+    const nx=upcoming().find(m=>m.g===g.id),day=nx?nx.day:last>t?last:'',weeks=day?Math.max(1,(diff(t,day)-7)/7):0;
+    const ds=Object.keys(marks).filter(d=>d>=from&&d<=t).sort(),got=Math.max(0,ds.reduce((a,d)=>a+marks[d],0)),span=ds.length?Math.max(1,Math.min(4,(diff(ds[0],t)+1)/7)):4,has=got/span;
+    const need=weeks?left/weeks:0;let eta='';if(has>0&&left){const d=pd(t);d.setDate(d.getDate()+Math.ceil(left/has*7));eta=ymd(d)}
+    const st=!total?'none':!left?'done':!weeks?'nodate':has>=need*.95?'ok':has>0?'slow':'idle';
+    const av=resAvg(g.id),gap=+g.pct&&av!=null?Math.max(0,g.pct-av):0; /* near exams and results below the target weigh more */
+    return {g,nx,total,done,left,weeks,need,has,eta,st,gap,nob:books(g.id).filter(b=>!(+b.total>0)).length,w:left?need*(nx?1+8/weeks:.4)*(1+gap/50)*(st==='ok'?.7:1):0}})}
+const first=()=>pace().filter(x=>x.w>0).sort((a,b)=>b.w-a.w);
+const why=x=>`${x.left===1?'остава 1 нещо':'остават '+x.left+' неща'}${x.nx?` и ${dni(diff(today(),x.nx.day))} до „${esc(x.nx.label)}“`:''}. Нужни са ти около ${r1(x.need)} на седмица${x.has>0?`, а сега правиш ${r1(x.has)}`:''}.${x.gap>=1?` Резултатите ти са средно ${Math.round(x.gap)} пункта под целта.`:''}`;
+
+/* ---------- timer ---------- */
+let T={g:'',w:25,b:5,phase:'idle',end:0,left:0,paused:false};
+try{Object.assign(T,JSON.parse(ls('mp-timer')||'{}'))}catch(e){}
+const saveT=()=>ls('mp-timer',JSON.stringify(T));
+let ac=null;
+function beep(n){try{if(!ac)return;for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.35;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.start(t);o.stop(t+.3)}}catch(e){}}
+function logMin(g,min,day){if(min<1)return;put('log',uid(),{g:g||'',min:Math.round(min),day:day||today(),ts:Date.now()})}
+function tick(){
+  if(T.phase!=='idle'&&!T.paused&&Date.now()>=T.end){
+    if(T.phase==='work'){logMin(T.g,T.w,ymd(new Date(T.end)));T.phase='break';T.end=T.end+T.b*60000;beep(3);toast('Браво! '+T.w+' мин записани. Почивка '+T.b+' мин.')}
+    else{T.phase='idle';beep(2)}
+    saveT();draw();
+  }
+  paintT();
+}
+function paintT(){
+  const clk=$('#tclock');
+  const total=(T.phase==='break'?T.b:T.w)*60000;
+  const left=T.phase==='idle'?T.w*60000:T.paused?T.left:Math.max(0,T.end-Date.now());
+  const s=Math.ceil(left/1000),txt=pad(Math.floor(s/60))+':'+pad(s%60);
+  document.title=T.phase==='idle'?'Моят път до юни':txt+' · '+(T.phase==='break'?'Почивка':G(T.g).short||'Учене');
+  if(!clk)return;
+  clk.textContent=txt;
+  const L=2*Math.PI*104;$('#tarc').style.strokeDasharray=L;$('#tarc').style.strokeDashoffset=L*(1-left/total);
+  $('#tphase').textContent=T.phase==='break'?'Почивка':T.phase==='idle'?'Готова за старт':(T.paused?'На пауза · ':'')+(G(T.g).name);
+}
+setInterval(tick,500);
+function timerCard(tsel){const t=today(),tday=minsBy(t,t),tmx=Math.max(1,...Object.values(tday)),tdm=Object.values(tday).reduce((a,b)=>a+b,0);
+  return `<section class="card timer" style="--c:${col(tsel?G(tsel).color:'')}"><h2>Помодоро</h2>
+   <div class="chips" role="group" aria-label="Предмет">${goals().map(g=>`<button type="button" class="chip" style="--c:${col(g.color)}" data-act="tg" data-id="${esc(g.id)}" aria-pressed="${g.id===tsel}">${esc(g.short||g.name)}</button>`).join('')}</div>
+   <div class="ring"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="trk" cx="120" cy="120" r="104"/><circle class="arc" id="tarc" cx="120" cy="120" r="104"/></svg><div class="tt"><div class="num" id="tclock">25:00</div><span id="tphase"></span></div></div>
+   <div class="row" style="justify-content:center">
+    <button type="button" class="btn pri" data-act="tgo">${T.phase==='idle'?'Старт':T.paused?'Продължи':'Пауза'}</button>
+    ${T.phase==='work'?`<button type="button" class="btn" data-act="tstop">Спри и запиши</button>`:''}
+    ${T.phase==='break'?`<button type="button" class="btn" data-act="tskip">Край на почивката</button>`:''}
+   </div>
+   <div class="row" style="justify-content:center">${[[25,5],[50,10],[90,15]].map(([w,b])=>`<button type="button" class="btn sm" data-act="tset" data-w="${w}" data-b="${b}" aria-pressed="${T.w===w}">${w} / ${b} мин</button>`).join('')}</div>
+   ${tsel?'':`<p class="small mute" style="text-align:center">Избери предмет, за да се запише времето към него.</p>`}
+   <div><h3 style="margin-bottom:10px">Днес: ${hm(tdm)}</h3>${Object.keys(tday).length?`<div class="bars">${Object.entries(tday).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<div class="bar" style="--c:${col(G(g).color)}"><span>${esc(G(g).short||G(g).name)}</span><span class="tr"><i style="width:${v/tmx*100}%"></i></span><b>${hm(v)}</b></div>`).join('')}</div>`:`<p class="small mute">Още нищо днес. Едно помодоро стига, за да продължи поредицата.</p>`}</div>
+   <details id="man"><summary>Добави време ръчно</summary><form class="f" data-form="man" style="margin-top:6px"><select id="man-g" aria-label="Предмет">${goalOpts(tsel,true)}</select><input id="man-m" type="number" min="1" max="600" placeholder="мин" aria-label="Минути" style="width:6.5em"><input id="man-d" type="date" value="${t}" aria-label="Дата"><button class="btn">Запиши</button></form></details>
+  </section>`}
+
+/* ---------- views ---------- */
+const V={};let qoff=0;
+V.dnes=()=>{
+  const t=today(),up=upcoming(),nx=up[0],m=byDay(),st=streak(m),bs=best(m),tdm=m[t]||0,hs=hState();
+  const lay=comb(hs.rooms.length,innerWidth>=700);
+  const hero=`<section class="house" aria-label="Апартаментът: всяка цел е стая">
+    <div class="hcd">${nx?`<span class="lbl">Следващ изпит</span><div class="big">${Math.max(0,diff(t,nx.day))}</div><p class="hsub">${diff(t,nx.day)===1?'ден':'дни'} до <b>${esc(nx.label)}</b> · ${fmt(nx.day)}${nx.tbc?'<span class="tag">неуточнена</span>':''}</p>`:`<p class="hsub">Няма предстоящи дати. Добави ги в „Цели“.</p>`}</div>
+    <div class="comb" style="aspect-ratio:${lay.w.toFixed(3)}/${lay.h.toFixed(3)}">${hs.rooms.map((r,i)=>{const q=lay.at[i];return `<a class="hx" href="#room-${esc(r.id)}" style="--c:${r.color};left:${(q[0]/lay.w*100).toFixed(3)}%;top:${(q[1]/lay.h*100).toFixed(3)}%;width:${(HX/lay.w*100).toFixed(3)}%"><span class="pic" data-img="${pic(r.id,i)}"></span><span class="rl">${esc(r.short)} <b>${pc(r.p)}%</b></span></a>`}).join('')}</div>
+   </section>
+   <div class="hbar"><div class="in">
+    <div class="hstats">
+     <div class="stat"><span class="lbl">Общо</span><span class="num">${pc(hs.all)}%</span><small>средно за ${hs.rooms.length} стаи</small></div>
+     <div class="stat st"><span class="lbl">Поредица</span><span class="num">${st}</span><small>${st===1?'ден':'дни'}${bs>st?` · рекорд ${bs}`:''}</small></div>
+     <div class="stat"><span class="lbl">Днес</span><span class="num">${tdm}</span><small>мин учене</small></div>
+    </div>
+    ${(()=>{const f=first()[0];return f?`<p class="unl"><b>Започни с ${esc(f.g.short||f.g.name)}:</b> ${why(f)} <a href="#analiz">Виж целия анализ</a></p>`:`<p class="unl"><b>Натисни стая</b>, за да влезеш в нея и да отвориш конспекта, задачите и таймера ѝ.</p>`})()}
+   </div></div>
+   <nav class="rooms" aria-label="Стаите отблизо">${hs.rooms.map((r,i)=>`<a class="shot" href="#room-${esc(r.id)}" style="--c:${r.color}"><span data-img="${pic(r.id,i)}-eye"></span><span class="cap">${ringSvg(pc(r.p),r.color,40)}<span><b>${esc(r.short)}</b><small>${r.kt?r.kd+' от '+r.kt+' теми':'задачи и помагала'}</small></span></span></a>`).join('')}</nav>`;
+  const road=`<section class="card" style="margin-bottom:18px"><h2>Пътят до юни</h2><div class="road"><svg id="roadsvg" role="img" aria-label="Времева линия на изпитите"></svg></div>
+   <ol class="rlist">${up.map(x=>`<li style="--c:${col(G(x.g).color)}"><b>${Math.max(0,diff(t,x.day))}</b><span>${esc(x.label)}<br><small>${fmt(x.day)}${x.end?' – '+fmt(x.end):''}${x.tbc?' · неуточнена':''}</small></span></li>`).join('')}</ol></section>`;
+  const start=new Date();start.setDate(start.getDate()-dowOf(t)-77);
+  let cells='';for(let i=0;i<84;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),v=m[k]||0,l=k>t?0:v===0?0:v<30?1:v<60?2:v<120?3:4;cells+=`<i data-l="${l}"${k===t?' class="now"':''}${k>t?' style="opacity:.35"':''}></i>`}
+  const qi=((Math.floor(pd(t)/864e5)+qoff)%Q.length+Q.length)%Q.length,q=Q[qi];
+  const side=`<div class="side">
+   <section class="card"><h2>Последните 12 седмици</h2><div class="heat" role="img" aria-label="Минути учене по дни за последните 12 седмици">${cells}</div>
+    <p class="small mute">${tdm?`Днес вече учи ${hm(tdm)}. Поредицата е запазена.`:st?`Учи поне едно помодоро днес, за да стане поредицата ${st+1}.`:'Започни днес: едно помодоро е първият ден от поредицата.'}</p></section>
+   <section class="card quote"><blockquote>„${esc(q[0])}“</blockquote><div class="row"><cite>${esc(q[1])}</cite><button type="button" class="ghost" data-act="q">Друг цитат</button></div></section>
+  </div>`;
+  const plan=Object.entries(S.plan).map(([id,p])=>({id,...p})).filter(p=>+p.dow===dowOf(t)).sort((a,b)=>toMin(a.from)-toMin(b.from));
+  const fItems=Object.entries(S.items).map(([id,x])=>({id,...x})).filter(x=>x.star&&!x.done&&S.goals[x.g]);
+  const fKon=kons().filter(k=>k.star&&!k.done);
+  const low=`<div class="grid" style="margin-top:18px">
+   <section class="card"><h2>Днес по план</h2>${plan.length?`<ul class="list">${plan.map(p=>`<li style="--c:${col(G(p.g).color)}"><span class="tm">${esc(p.from)}–${esc(p.to)}</span><span><span class="dot"></span> ${esc(G(p.g).short||G(p.g).name)}${p.note?` · <span class="mute">${esc(p.note)}</span>`:''}</span></li>`).join('')}</ul>`:`<p class="empty">Нищо планирано за ${DOW[dowOf(t)].toLowerCase()}. Добави блокове в <a href="#sedmica">Седмица</a>.</p>`}</section>
+   <section class="card"><h2>Фокус: трудните теми</h2>${fItems.length+fKon.length?`<ul class="list check">${fKon.map(k=>krow(k,true)).join('')}${fItems.map(x=>`<li style="--c:${col(G(x.g).color)}"><label><input type="checkbox" class="ck" data-act="it" data-id="${esc(x.id)}"><span><span>${esc(x.t)}</span><small>${esc(G(x.g).short)}</small></span></label></li>`).join('')}</ul>`:`<p class="empty">Маркирай трудните теми със звездичка в „Конспект“ и те ще се появят тук.</p>`}</section>
+  </div>`;
+  const bks=books();
+  const bcard=`<section class="card" style="margin-top:18px"><h2>Помагала</h2>${bks.length?`<div class="books">${bks.map(bookRow).join('')}</div><p class="small mute" style="margin-top:12px">Натисни +1 след всяка решена тема или вариант. Темпото показва колко трябва да решаваш седмично, за да го довършиш до изпита.</p>`:`<p class="empty">Добави помагалата си в „Цели“, под всяка цел.</p>`}</section>`;
+  return hero+`<div class="wrap">${road}<div class="grid">${timerCard(T.g&&S.goals[T.g]?T.g:'')}${side}</div>${low}${bcard}</div>`;
+};
+V.room=id=>{
+  if(!S.goals[id])return `<div class="wrap"><a href="#dnes" class="back">← Към апартамента</a><p class="empty">Тази стая я няма.</p></div>`;
+  const g=G(id),c=col(g.color),p=roomP(id),ka=kons(id),bk=books(id),nx=upcoming().find(m=>m.g===id),secs=[...new Set(ka.map(k=>k.sec))],kd=ka.filter(k=>k.done).length;
+  return `<section class="rhero" style="--c:${c}"><span data-img="${pic(id,goals().findIndex(x=>x.id===id))}-eye"></span><a href="#dnes" class="back">← Към апартамента</a></section><div class="wrap" style="--c:${c}">
+   <div class="rhead">${ringSvg(pc(p),c,84)}<div><h1>${esc(g.name)}</h1><p class="mute">${nx?`${esc(nx.label)} ${cdText(nx)} · ${fmt(nx.day)}`:'Няма дата за изпит'}${g.target?' · цел: '+esc(g.target):''}</p></div></div>
+   <div class="grid">
+    <div class="side">
+     ${ka.length?`<p class="small mute">Конспект: ${kd} от ${ka.length} теми научени${g.knote?' · '+esc(g.knote):''}</p>`:''}
+     ${secs.map((sec,i)=>{const its=ka.filter(k=>k.sec===sec);return kCard(g,sec,its,its,i)}).join('')}
+     <section class="card"><h2>Задачи</h2><dl class="tn"><div><dt>Цел</dt><dd>${esc(g.target||'—')}</dd></div><div><dt>Сега</dt><dd>${esc(g.now||'—')}</dd></div></dl>${taskList(g)}${g.note?`<p class="note">${esc(g.note)}</p>`:''}</section>
+     ${bk.length?`<section class="card"><h2>Помагала</h2><div class="books">${bk.map(bookRow).join('')}</div></section>`:''}
+    </div>
+    <div class="side">${timerCard(T.g&&S.goals[T.g]?T.g:'')}
+     <p class="small mute">Процентът на стаята идва от конспекта (с двойна тежест), задачите и помагалата с въведен брой.</p>
+    </div>
+   </div></div>`;
+};
+let kSel=ls('mp-ks')||'',kq='',kf=false;
+V.konspekt=()=>{
+  const subs=kSubs();
+  if(!subs.length)return `<div class="wrap"><div class="ttl"><h1>Конспект</h1></div><p class="empty">Още няма конспект. Добави първата тема отдолу.</p>${kAdd()}</div>`;
+  if(!subs.find(g=>g.id===kSel))kSel=subs[0].id;
+  const g=G(kSel),all=kons(kSel),dn=all.filter(k=>k.done).length,q=kq.trim().toLowerCase();
+  const secs=[...new Set(all.map(k=>k.sec))];
+  const tabs=subs.map(s=>{const a=kons(s.id),d=a.filter(k=>k.done).length;return `<button type="button" class="ktab" style="--c:${col(s.color)}" data-act="ks" data-id="${esc(s.id)}" aria-pressed="${s.id===kSel}">${ringSvg(pct(d,a.length),col(s.color),46)}<span><b>${esc(s.short||s.name)}</b><small>${d} от ${a.length} научени</small></span></button>`}).join('');
+  const cards=secs.map((sec,i)=>{const it=all.filter(k=>k.sec===sec),vis=it.filter(k=>(!kf||!k.done)&&(!q||(k.t+' '+(k.sub||'')).toLowerCase().includes(q)));
+    if(!vis.length&&(kf||q))return '';return kCard(g,sec,it,vis,i)}).join('');
+  return `<div class="wrap"><div class="ttl"><h1>Конспект</h1><p class="mute">Отмятай темите, които вече знаеш. Всяка научена тема обзавежда стаята в апартамента.</p></div>
+   <div class="ktabs">${tabs}</div>
+   <div class="kall" style="--c:${col(g.color)}"><span class="num">${pct(dn,all.length)}%</span><div style="flex:1"><b>${esc(g.name)}</b><div class="prog"><i style="width:${pct(dn,all.length)}%"></i></div><span class="small mute">${dn} от ${all.length} теми научени${g.knote?' · '+esc(g.knote):''} · <a href="#room-${esc(g.id)}">стаята</a></span></div></div>
+   <div class="ktools"><input type="search" id="kq" placeholder="Търси тема или автор" aria-label="Търси в конспекта" value="${esc(kq)}"><label class="tg"><input type="checkbox" class="ck" id="kf"${kf?' checked':''}> Само ненаучените</label></div>
+   <div class="ksecs">${cards||'<p class="empty">Нищо не отговаря на търсенето.</p>'}</div>
+   ${kAdd()}</div>`;
+};
+const kAdd=()=>`<section class="sec card"><h2>Нов раздел</h2><form class="f" data-form="ksec"><select id="ks-g" aria-label="Предмет">${goalOpts(kSel,false)}</select><input type="text" id="ks-n" placeholder="Име на раздела" aria-label="Име на раздела"><input type="text" id="ks-t" placeholder="Първа тема" aria-label="Първа тема"><button class="btn">Добави</button></form></section>`;
+V.celi=()=>{
+  const gs=goals(),allMin={};Object.values(S.log).forEach(l=>{allMin[l.g]=(allMin[l.g]||0)+(+l.min||0)});
+  const cards=gs.map(g=>{
+    const it=items(g.id),dn=it.filter(x=>x.done).length,nx=upcoming().find(m=>m.g===g.id),ka=kons(g.id),kd=ka.filter(k=>k.done).length,bk=books(g.id);
+    return `<article class="card goal" style="--c:${col(g.color)}">
+     <header><span class="gtab"></span><h3>${esc(g.name)}</h3>${nx?`<span class="cd" title="${esc(nx.label)} · ${fmt(nx.day)}">${cdText(nx)}</span>`:''}</header>
+     <dl class="tn"><div><dt>Цел</dt><dd>${esc(g.target||'—')}</dd></div><div><dt>Сега</dt><dd>${esc(g.now||'—')}</dd></div></dl>
+     ${ka.length?`<a href="#konspekt" data-act="ks" data-id="${esc(g.id)}" class="lnk">Конспект: ${kd} от ${ka.length} научени →</a><div class="prog"><i style="width:${pct(kd,ka.length)}%"></i></div>`:''}
+     <p class="small mute">${it.length?`Задачи: ${dn} от ${it.length} · `:''}${hm(allMin[g.id]||0)} учено общо · <a href="#room-${esc(g.id)}">стаята в апартамента</a></p>
+     ${taskList(g)}
+     ${g.note?`<p class="note">${esc(g.note)}</p>`:''}
+     <details id="gb-${esc(g.id)}"><summary>Помагала (${bk.length})</summary>
+      ${bk.map(b=>`<div class="bke" data-bk="${esc(b.id)}"><input type="text" data-f="title" id="bt-${esc(b.id)}" value="${esc(b.title)}" aria-label="Заглавие"><input type="number" data-f="total" id="bn-${esc(b.id)}" min="0" value="${+b.total||''}" placeholder="брой" aria-label="Общо" style="width:5.5em"><span class="small mute">${esc(b.unit||'теми')} · решени ${+b.done||0}</span><button type="button" class="ghost" data-act="xb" data-id="${esc(b.id)}" aria-label="Изтрий помагалото">×</button>${b.note?`<p>${esc(b.note)}</p>`:''}</div>`).join('')}
+      <form class="f" data-form="nb" data-g="${esc(g.id)}" style="margin-top:8px"><input type="text" id="nb-t-${esc(g.id)}" placeholder="Ново помагало" aria-label="Заглавие на помагалото"><input type="number" id="nb-n-${esc(g.id)}" min="0" placeholder="брой" aria-label="Брой" style="width:5.5em"><select id="nb-u-${esc(g.id)}" aria-label="Единица"><option>теми</option><option>варианта</option><option>теста</option><option>глави</option><option>страници</option></select><button class="btn sm">Добави</button></form>
+     </details>
+     <details id="ge-${esc(g.id)}"><summary>Редактирай целта</summary><form class="ef" data-form="goal" data-id="${esc(g.id)}">
+      <label>Име<input type="text" name="name" id="gn-${esc(g.id)}" value="${esc(g.name)}"></label>
+      <label>Кратко име<input type="text" name="short" id="gs-${esc(g.id)}" value="${esc(g.short||'')}"></label>
+      <label>Цел<input type="text" name="target" id="gt-${esc(g.id)}" value="${esc(g.target||'')}"></label>
+      <label>Къде съм сега<input type="text" name="now" id="gw-${esc(g.id)}" value="${esc(g.now||'')}"></label>
+      <label>Бележка<textarea name="note" id="go-${esc(g.id)}" rows="2">${esc(g.note||'')}</textarea></label>
+      <label>Целеви % за резултатите (по желание)<input type="number" name="pct" id="gp-${esc(g.id)}" min="0" max="100" value="${esc(g.pct??'')}"></label>
+      <div class="row"><input type="color" name="color" value="${col(g.color)}" aria-label="Цвят" style="width:52px;height:44px;border:0;background:none"><button class="btn sm">Запази</button><button type="button" class="btn sm danger" data-act="xg" data-id="${esc(g.id)}">Изтрий целта</button></div>
+     </form></details>
+    </article>`}).join('');
+  const ms=msAll();
+  return `<div class="wrap"><div class="ttl"><h1>Цели</h1><p class="mute">Задачи, помагала и дати за всяка цел. Всяка цел е стая в апартамента.</p></div>
+   ${gs.length?`<div class="goals">${cards}</div>`:`<p class="empty">Още няма цели. Добави първата отдолу.</p>`}
+   <section class="sec card"><h2>Нова цел</h2><form class="f" data-form="ng"><input type="text" id="ng-n" placeholder="Напр. Goethe B1" aria-label="Име на целта"><input type="text" id="ng-t" placeholder="Цел (напр. 100 т.)" aria-label="Цел"><input type="color" id="ng-c" value="#0e7490" aria-label="Цвят" style="width:52px;height:44px;border:0;background:none"><button class="btn">Добави цел</button></form></section>
+   <section class="sec card"><h2>Дати и срокове</h2><p class="small mute" style="margin-bottom:12px">Тези дати движат обратното броене и времевата линия. Промените се записват веднага.</p>
+    <div class="ms">${ms.map(m=>`<div class="msr" data-ms="${esc(m.id)}"><input type="text" data-f="label" id="ml-${esc(m.id)}" value="${esc(m.label)}" aria-label="Име"><input type="date" data-f="day" value="${esc(m.day)}" aria-label="Дата"><select data-f="g" aria-label="Цел">${goalOpts(m.g,true)}</select><label class="tg small"><input type="checkbox" class="ck" data-f="tbc"${m.tbc?' checked':''}> неуточнена</label><button type="button" class="ghost" data-act="xm" data-id="${esc(m.id)}" aria-label="Изтрий">×</button></div>`).join('')||'<p class="empty">Няма дати.</p>'}</div>
+    <form class="f" data-form="nm" style="margin-top:12px"><input type="text" id="nm-l" placeholder="Изпит или срок" aria-label="Изпит или срок"><input type="date" id="nm-d" aria-label="Дата"><select id="nm-g" aria-label="Цел">${goalOpts('',true)}</select><button class="btn">Добави дата</button></form>
+   </section>
+   <section class="sec card"><h2>Пренеси прогреса</h2><p class="small mute" style="margin-bottom:12px">${!window.claude?'Прогресът се пази в този браузър. За да го имаш и на друго устройство, копирай кода от „Цели“ там и го зареди тук: той заменя това, което виждаш сега. От време на време сваляй и файл за резервно копие, защото изчистването на браузъра трие и прогреса.':'Копирай кода и го постави в „Цели“ на твоя сайт. Там ще се появи всичко, което е отбелязано тук.'}</p>
+    <textarea id="mv" rows="3" placeholder="${!window.claude?'Постави кода тук':'Тук ще се появи кодът'}" aria-label="Код с прогреса" style="width:100%;font-size:16px;overflow-wrap:anywhere"></textarea>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn" data-act="mvc">Копирай моя код</button>${!window.claude?'<button type="button" class="btn pri" data-act="mvl">Зареди кода</button><button type="button" class="btn" data-act="mvs">Свали файл</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Избери файл<input type="file" id="mvf" accept=".txt,text/plain" style="position:absolute;width:1px;height:1px;opacity:0"></label>':''}</div>
+   </section></div>`;
+};
+V.sedmica=()=>{
+  const t=today(),ws=weekStart(),we=(()=>{const d=pd(ws);d.setDate(d.getDate()+6);return ymd(d)})();
+  const P=Object.entries(S.plan).map(([id,p])=>({id,...p}));
+  const days=DOW.map((n,i)=>{const bl=P.filter(p=>+p.dow===i).sort((a,b)=>toMin(a.from)-toMin(b.from));
+    return `<section class="day${i===dowOf(t)?' today':''}"><h3>${n}</h3>${bl.map(p=>`<div class="blk" style="--c:${col(G(p.g).color)}"><div><b>${esc(p.from)}–${esc(p.to)}</b>${esc(G(p.g).short||G(p.g).name)}${p.note?`<br><span class="mute">${esc(p.note)}</span>`:''}</div><button type="button" class="ghost" data-act="xp" data-id="${esc(p.id)}" aria-label="Изтрий">×</button></div>`).join('')||'<p class="small mute">Свободно</p>'}</section>`}).join('');
+  const plan={};P.forEach(p=>{const d=toMin(p.to)-toMin(p.from);if(d>0)plan[p.g]=(plan[p.g]||0)+d});
+  const done=minsBy(ws,we);const keys=[...new Set([...Object.keys(plan),...Object.keys(done)])];
+  const mx=Math.max(1,...keys.map(k=>Math.max(plan[k]||0,done[k]||0)));
+  return `<div class="wrap"><div class="ttl"><h1>Седмичен план</h1><p class="mute">Ти си подреждаш седмицата. Блоковете се повтарят всяка седмица.</p></div>
+   <section class="card" style="margin-bottom:18px"><h2>Нов блок</h2><form class="f" data-form="np">
+    <select id="np-d" aria-label="Ден">${DOW.map((n,i)=>`<option value="${i}"${i===dowOf(t)?' selected':''}>${n}</option>`).join('')}</select>
+    <input type="time" id="np-f" value="16:00" aria-label="От"><input type="time" id="np-t" value="17:00" aria-label="До">
+    <select id="np-g" aria-label="Предмет">${goalOpts('',true)}</select>
+    <input type="text" id="np-n" placeholder="Бележка (по желание)" aria-label="Бележка"><button class="btn">Добави</button></form></section>
+   <div class="week">${days}</div>
+   <section class="sec card"><h2>Тази седмица: планирано и учено</h2>${keys.length?`<div class="bars">${keys.map(k=>`<div class="bar" style="--c:${col(G(k).color)}"><span>${esc(G(k).short||G(k).name)}</span><span class="tr"><i style="width:${(done[k]||0)/mx*100}%"></i>${plan[k]?`<u style="left:${Math.min(99.5,plan[k]/mx*100)}%" title="план"></u>`:''}</span><b>${hm(done[k]||0)} / ${hm(plan[k]||0)}</b></div>`).join('')}</div><p class="small mute" style="margin-top:12px">Цветната лента е наученото по таймера, чертичката е планът. Седмицата е ${fmt(ws)} – ${fmt(we)}.</p>`:'<p class="empty">Още няма план или записано време тази седмица.</p>'}</section></div>`;
+};
+const parseParts=s=>String(s).split(/[;\n]+/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)[\s:=]+(\d+(?:[.,]\d+)?)\s*(?:\/\s*(\d+(?:[.,]\d+)?))?\s*%?$/);return m?{n:m[1].trim(),v:+m[2].replace(',','.'),max:m[3]?+m[3].replace(',','.'):100}:null}).filter(p=>p&&p.n&&p.max>0);
+V.rezultati=()=>{
+  const R=Object.entries(S.res).map(([id,r])=>({id,...r})).sort((a,b)=>(b.day||'')<(a.day||'')?-1:(b.day||'')>(a.day||'')?1:(b.ord||0)-(a.ord||0));
+  const gids=[...new Set(R.map(r=>r.g))].sort((a,b)=>(G(a).order||0)-(G(b).order||0));
+  const secs=gids.map(g=>{const gg=G(g),rs=R.filter(r=>r.g===g),tp=+gg.pct||0;
+    const agg={};rs.forEach(r=>(r.parts||[]).forEach(p=>{(agg[p.n]=agg[p.n]||[]).push(p.v/p.max)}));
+    const av=Object.entries(agg).filter(([,a])=>a.length>1).map(([n,a])=>[n,a.reduce((x,y)=>x+y,0)/a.length,a.length]).sort((a,b)=>a[1]-b[1]);
+    const row=(n,p,val,weak)=>`<div class="bar${weak?' weak':''}"><span title="${esc(n)}">${esc(n)}</span><span class="tr"><i style="width:${Math.min(100,p*100)}%"></i>${tp?`<u style="left:${tp}%" title="цел ${tp}%"></u>`:''}</span><b>${val}</b></div>`;
+    return `<section class="sec" style="--c:${col(gg.color)}"><h2><span class="dot"></span>${esc(gg.name)}</h2>
+     ${av.length?`<div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:12px">Средно по части от ${rs.length} записа${tp?` · чертичката е целта ${tp}%`:''}</h3><div class="bars">${av.map(([n,p,c],i)=>row(n+' ('+c+')',p,Math.round(p*100)+'%',i===0&&av.length>1)).join('')}</div></div>`:''}
+     <div class="res">${rs.map(r=>{const ps=r.parts||[],sv=ps.reduce((a,p)=>a+p.v,0),sm=ps.reduce((a,p)=>a+p.max,0);
+      return `<article class="card"><header style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px"><h3>${esc(r.label)}</h3><button type="button" class="ghost" data-act="xr" data-id="${esc(r.id)}" aria-label="Изтрий">×</button></header>
+       <p class="small mute" style="margin-bottom:10px">${fmt(r.day)}${sm?` · общо ${Math.round(sv/sm*100)}%`:''}${r.note?' · '+esc(r.note):''}</p>
+       <div class="bars">${ps.map(p=>row(p.n,p.v/p.max,p.max===100?p.v+'%':p.v+'/'+p.max,false)).join('')}</div></article>`}).join('')}</div></section>`}).join('');
+  return `<div class="wrap"><div class="ttl"><h1>Резултати</h1><p class="mute">Пробни тестове и упражнения. Най-слабата част е оцветена.</p></div>
+   <section class="card"><h2>Нов резултат</h2><form class="ef" data-form="nr" style="max-width:760px">
+    <div class="row"><select id="nr-g" aria-label="Цел">${goalOpts('',false)}</select><input type="text" id="nr-l" placeholder="Име на теста" aria-label="Име на теста" style="flex:1 1 200px"><input type="date" id="nr-d" value="${today()}" aria-label="Дата"></div>
+    <label>Части: име и резултат, разделени с „;“. Точки като 5/8, проценти като 72.<textarea id="nr-p" rows="2" placeholder="Open cloze 5/8; Word formation 7/8; Key word transformations 8/12"></textarea></label>
+    <div class="row"><input type="text" id="nr-n" placeholder="Бележка (по желание)" aria-label="Бележка" style="flex:1 1 200px"><button class="btn pri">Запиши</button></div></form></section>
+   ${secs||'<p class="empty sec">Още няма резултати.</p>'}</div>`;
+};
+
+V.analiz=()=>{
+  const P=pace(),F=first(),t=today(),ST={ok:'в крак',slow:'изоставаш',idle:'няма темпо',done:'готово',nodate:'без дата',none:'празно'};
+  const top=F.slice(0,3);
+  const head=top.length?`<ol class="now3">${top.map((x,i)=>`<li style="--c:${col(x.g.color)}"><a href="#room-${esc(x.g.id)}"><span data-img="${pic(x.g.id,goals().findIndex(g=>g.id===x.g.id))}-eye"></span><span class="tx"><b>${i+1}. ${esc(x.g.short||x.g.name)}</b><span>${why(x).replace(/^./,c=>c.toUpperCase())}</span></span></a></li>`).join('')}</ol>`:'<p class="empty">Всичко е отметнато или още няма теми и задачи.</p>';
+  const rows=P.filter(x=>x.total).map(x=>{const pr=x.done/x.total;
+    const say=x.st==='done'?'Всичко е готово.':x.st==='ok'?`С това темпо свършваш около ${fmt(x.eta)}.`:x.st==='slow'?`С това темпо свършваш около ${fmt(x.eta)}${x.nx?', а изпитът е на '+fmt(x.nx.day):''}. Нужни са още ${r1(x.need-x.has)} на седмица.`:x.st==='idle'?'Няма отметнато през последните 4 седмици.':'Добави дата в „Цели“, за да се сметне темпото.';
+    return `<li style="--c:${col(x.g.color)}"><div class="ph"><h3><span class="dot"></span> ${esc(x.g.short||x.g.name)}</h3><span class="pill" data-k="${x.st}">${ST[x.st]}</span></div>
+     <div class="prog" role="img" aria-label="${x.done} от ${x.total}"><i style="width:${pr*100}%"></i></div>
+     <dl><div><dt>Готови</dt><dd>${x.done} от ${x.total}</dd></div><div><dt>Нужно</dt><dd>${x.need?r1(x.need)+' / седм.':'—'}</dd></div><div><dt>Твоето темпо</dt><dd>${r1(x.has)} / седм.</dd></div></dl><p class="small mute">${say}</p></li>`}).join('');
+  const hrs=Math.min(80,Math.max(1,+ls('mp-hrs')||14)),sw=F.reduce((a,x)=>a+x.w,0),mxw=F.length?F[0].w:1;
+  const split=F.length?`<div class="bars al">${F.map(x=>{const m=Math.round(hrs*60*x.w/sw/5)*5;return `<div class="bar" style="--c:${col(x.g.color)}" title="${esc(x.g.name)}: ${hm(m)} на седмица"><span>${esc(x.g.short||x.g.name)}</span><span class="tr"><i style="width:${x.w/mxw*100}%"></i></span><b>${hm(m)}</b></div>`}).join('')}</div>`:'';
+  const gids=[...new Set(Object.values(S.res).map(x=>x.g))].filter(g=>S.goals[g]);
+  const lose=gids.map(g=>{const R=Object.values(S.res).filter(x=>x.g===g).sort((a,b)=>(a.day||'')<(b.day||'')?-1:(a.day||'')>(b.day||'')?1:(a.ord||0)-(b.ord||0)),A={};
+    R.forEach(x=>(x.parts||[]).forEach(q=>{if(+q.max>0){const a=A[q.n]=A[q.n]||{n:q.n,p:[]};a.p.push(q.v/q.max)}}));
+    const L=Object.values(A).map(a=>{const av=v=>v.reduce((x,y)=>x+y,0)/v.length,n=a.p.length,h=Math.floor(n/2);return {n:a.n,c:n,av:av(a.p),d:n>=4?av(a.p.slice(-h))-av(a.p.slice(0,h)):null}}).sort((a,b)=>a.av-b.av),tp=+G(g).pct||0;
+    if(!L.length)return '';const w=L[0],up=L.filter(x=>x.d!=null&&x.d>.03).sort((a,b)=>b.d-a.d)[0],dn=L.filter(x=>x.d!=null&&x.d<-.03).sort((a,b)=>a.d-b.d)[0];
+    return `<section class="card" style="--c:${col(G(g).color)}"><h2>${esc(G(g).short)}: къде губиш точки</h2><p style="margin-bottom:14px">Най-слабо е <b>${esc(w.n)}</b> (${pc(w.av)}%${tp&&w.av*100<tp?`, трябват още ${tp-pc(w.av)} пункта до целта ${tp}%`:''}).${up?` Най-много се подобрява ${esc(up.n)} (+${pc(up.d)}).`:''}${dn?` Пада ${esc(dn.n)} (−${pc(-dn.d)}).`:''}</p>
+     <div class="bars al">${L.map(x=>`<div class="bar" title="${esc(x.n)}: средно ${pc(x.av)}% от ${x.c}"><span>${esc(x.n)}</span><span class="tr"><i style="width:${x.av*100}%"></i>${tp?`<u style="left:${tp}%"></u>`:''}</span><b>${pc(x.av)}%${x.d==null||Math.abs(x.d)<=.03?'':x.d>0?' ↑':' ↓'}</b></div>`).join('')}</div>${tp?`<p class="small mute" style="margin-top:10px">Чертичката е целта ${tp}%. Стрелките сравняват последните ти опити с първите.</p>`:''}</section>`}).join('');
+  const m=byDay(),W=[];for(let i=7;i>=0;i--){const a=pd(weekStart());a.setDate(a.getDate()-7*i);let sum=0;for(let d=0;d<7;d++){const x=new Date(a);x.setDate(a.getDate()+d);sum+=m[ymd(x)]||0}W.push({l:a.getDate()+'.'+pad(a.getMonth()+1),v:sum})}
+  const mw=Math.max(...W.map(w=>w.v)),dw=DOW.map(()=>0);Object.entries(m).forEach(([d,v])=>{dw[dowOf(d)]+=v});const bd=dw.indexOf(Math.max(...dw));
+  const time=mw?`<div class="cols" role="img" aria-label="Учене по седмици">${W.map((w,i)=>`<div title="Седмица от ${w.l}: ${hm(w.v)}"><span>${w.v===mw||i===7?hm(w.v):''}</span><i style="height:${w.v/mw*110}px"></i><small>${w.l}</small></div>`).join('')}</div><p class="small mute" style="margin-top:10px">Най-много учиш в ${DOW[bd].toLowerCase()}. Средно за 8 седмици: ${hm(W.reduce((a,w)=>a+w.v,0)/8)} на седмица.</p>`:'<p class="empty">Пусни таймера в някоя стая. След първото помодоро тук се появяват часовете ти по седмици.</p>';
+  return `<div class="wrap"><div class="ttl"><h1>С какво да започнеш</h1><p class="mute">Смята се от отметнатото, таймера, датите и резултатите ти.</p></div>${head}
+   <section class="sec card"><h2>Темпо до изпитите</h2><ul class="pace">${rows}</ul><p class="small mute" style="margin-top:14px">Броят се теми, задачи и части от помагала. Последната седмица преди изпита е оставена за преговор.${P.some(x=>x.nob)?` Не влизат ${P.reduce((a,x)=>a+x.nob,0)} помагала без въведен брой (${P.filter(x=>x.nob).map(x=>esc(x.g.short)).join(', ')}): добави го в <a href="#celi">Цели</a>.`:''}</p></section>
+   <div class="grid sec"><section class="card"><h2>Колко време за какво</h2><label class="row" style="margin-bottom:14px">Имам <input type="number" id="an-h" min="1" max="80" value="${hrs}" style="width:5em"> часа седмично</label>${split}<p class="small mute" style="margin-top:10px">Повече време получава това, от което остава най-много, с най-близък изпит и с резултати под целта. Това е ориентир, не правило.</p></section>
+   <section class="card"><h2>Учене по седмици</h2>${time}</section></div>
+   ${lose?`<div class="grid sec" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">${lose}</div>`:''}</div>`;
+};
+
+/* ---------- the apartment: rooms rendered in Blender ----------
+   img/<room>.webp day, <room>-night.webp evening, <room>-eye.webp from inside. A cut-open room is a hexagon, so rooms tile like a honeycomb. */
+const PICS=['cae','mat','it','bel','tu','cert','medi'],HX=9.404,HY=7.654;
+const pic=(id,i)=>PICS.includes(id)?id:PICS[Math.max(0,i)%PICS.length];
+function comb(n,wide){const at=[];let x=0,y=0,row=0;
+  while(at.length<n){const big=row%2,k=(wide?2:1)+big;for(let c=0;c<k&&at.length<n;c++)at.push([x+c*HX,y+c*0.193]);if(big){x+=4.879;y+=5.19}else{x-=4.525;y+=4.997}row++}
+  const mx=Math.min(0,...at.map(p=>p[0]));at.forEach(p=>{p[0]-=mx});
+  return {at,w:Math.max(HX,...at.map(p=>p[0]+HX)),h:Math.max(HY,...at.map(p=>p[1]+HY))}}
+const isDark=()=>{const de=document.documentElement;return de.dataset.theme==='dark'||(de.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+const IMG={}; /* pictures are kept between redraws so ticking a task never makes them flash */
+function hang(){const night=isDark();document.querySelectorAll('[data-img]').forEach((el,i)=>{const k=el.dataset.img,f=k+(night&&!k.endsWith('-eye')?'-night':''),key=f+'|'+el.parentElement.className;
+  let im=IMG[key];if(!im){im=IMG[key]=new Image();im.alt='';im.decoding='async';im.draggable=false;im.onerror=()=>{im.style.visibility='hidden'};im.src='img/'+f+'.webp'}
+  if(el.firstChild!==im)el.replaceChildren(im)})}
+new MutationObserver(hang).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',hang);
+let wideNow=innerWidth>=700;addEventListener('resize',()=>{if(wideNow!==innerWidth>=700){wideNow=!wideNow;if(view()==='dnes')draw()}});
+
+/* ---------- road ---------- */
+let roadRO=null;
+function drawRoad(){
+  const s=$('#roadsvg');if(!s)return;const W=s.clientWidth,H2=s.clientHeight;if(!W)return;
+  const t=today(),t0=pd(t),ms=upcoming();
+  const lastD=ms.length?pd(ms[ms.length-1].end||ms[ms.length-1].day):t0;
+  const t1=new Date(Math.max(lastD.getTime()+14*864e5,t0.getTime()+60*864e5));
+  const L=10,Rm=10,x=d=>L+(d-t0)/(t1-t0)*(W-L-Rm),y=H2-40;
+  let o=`<line x1="${L}" x2="${W-Rm}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-opacity=".16" stroke-width="4" stroke-linecap="round"/><text x="${L}" y="${H2-10}" class="rm">днес</text>`;
+  for(let d=new Date(t0.getFullYear(),t0.getMonth()+1,1);d<=t1;d=new Date(d.getFullYear(),d.getMonth()+1,1)){const X=x(d);o+=`<line x1="${X}" x2="${X}" y1="${y-4}" y2="${y+4}" stroke="var(--ink)" stroke-opacity=".25"/>`;if(X-L>48)o+=`<text x="${X}" y="${H2-10}" text-anchor="middle" class="rm">${MON[d.getMonth()]}</text>`}
+  const lanes=[-1e9,-1e9,-1e9,-1e9];let marks='';
+  ms.forEach(m=>{
+    const X=x(pd(m.day)),c=col(G(m.g).color),dd=Math.max(0,diff(t,m.day));
+    const lab=(m.s||m.label)+' · '+dd+' д.',w=lab.length*7.1+6;
+    let a=X-w/2,anc='middle',tx=X;if(a<2){a=X-4;anc='start';tx=X-4}else if(X+w/2>W-2){a=X+4-w;anc='end';tx=X+4}
+    let li=lanes.findIndex(v=>v<a-10);if(li<0){li=lanes.indexOf(Math.min(...lanes))}lanes[li]=a+w;
+    const ly=y-28-li*28;
+    if(m.end){o+=`<line x1="${X}" x2="${x(pd(m.end))}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`}
+    o+=`<line x1="${X}" x2="${X}" y1="${y-10}" y2="${ly+6}" stroke="${c}" stroke-opacity=".5" stroke-dasharray="2 3"/>`;
+    marks+=`<circle cx="${X}" cy="${y}" r="8" fill="${c}" stroke="var(--card)" stroke-width="3"/><text x="${tx}" y="${ly}" text-anchor="${anc}">${esc(lab)}</text>`;
+  });
+  o+=`<circle cx="${L}" cy="${y}" r="6" fill="var(--pri)"/>`;
+  s.innerHTML=o+marks;
+}
+
+/* ---------- render ---------- */
+const view=()=>{const h=location.hash.slice(1);if(h.startsWith('room-'))return 'room';return h!=='room'&&V[h]?h:'dnes'};
+function draw(){
+  const a=document.activeElement,fid=a&&a.id&&a!==document.body?a.id:null,fv=a&&a.tagName!=='BUTTON'&&'value' in a&&a.type!=='checkbox'?a.value:null,sel=a&&a.type==='search'?a.selectionStart:null;
+  const open=[...document.querySelectorAll('details[open][id]')].map(d=>d.id);
+  const v=view();
+  $('#main').innerHTML=v==='room'?V.room(location.hash.slice(6)):V[v]();
+  const cur=v==='room'?'dnes':v;
+  document.querySelectorAll('.tabs a').forEach(l=>l.setAttribute('aria-current',l.getAttribute('href')==='#'+cur?'page':'false'));
+  const tb=document.querySelector('.tabs'),on=tb.querySelector('[aria-current=page]');if(on&&tb.scrollWidth>tb.clientWidth)tb.scrollLeft=on.offsetLeft-tb.offsetLeft-(tb.clientWidth-on.offsetWidth)/2;
+  open.forEach(i=>{const d=document.getElementById(i);if(d)d.open=true});
+  if(fid){const e=document.getElementById(fid);if(e){if(fv!==null&&e.tagName!=='BUTTON'&&e.type!=='date'&&e.type!=='color')e.value=fv;e.focus({preventScroll:true});if(sel!==null&&e.setSelectionRange)try{e.setSelectionRange(sel,sel)}catch(er){}}}
+  if(roadRO){roadRO.disconnect();roadRO=null}
+  const s=$('#roadsvg');if(s){roadRO=new ResizeObserver(drawRoad);roadRO.observe(s)}
+  hang();
+  paintT();
+}
+
+/* ---------- events ---------- */
+const M=$('#main');
+M.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;const act=b.dataset.act,id=b.dataset.id;
+  if(act==='tg'){T.g=T.g===id?'':id;saveT();draw()}
+  else if(act==='tgo'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(er){}
+    if(T.phase==='idle'){T.phase='work';T.end=Date.now()+T.w*60000;T.paused=false}
+    else if(T.paused){T.end=Date.now()+T.left;T.paused=false}
+    else{T.left=Math.max(0,T.end-Date.now());T.paused=true}
+    saveT();draw()}
+  else if(act==='tstop'){const left=T.paused?T.left:Math.max(0,T.end-Date.now());const min=Math.floor((T.w*60000-left)/60000);logMin(T.g,min);T.phase='idle';T.paused=false;saveT();draw();toast(min>=1?hm(min)+' записани.':'Под минута, не е записано.')}
+  else if(act==='tskip'){T.phase='idle';T.paused=false;saveT();draw()}
+  else if(act==='tset'){if(T.phase!=='idle'){toast('Първо спри таймера.');return}T.w=+b.dataset.w;T.b=+b.dataset.b;saveT();draw()}
+  else if(act==='q'){qoff++;draw()}
+  else if(act==='ks'){kSel=id;ls('mp-ks',id);if(location.hash!=='#konspekt'){e.preventDefault();location.hash='konspekt'}else draw()}
+  else if(act==='star'){const x=S.items[id];if(x)put('items',id,{...x,star:!x.star})}
+  else if(act==='kstar'){const x=S.kon[id];if(x)put('kon',id,{...x,star:!x.star})}
+  else if(act==='mvc'){pack().then(async t=>{const e=$('#mv');e.value=t;e.focus();e.select();try{await navigator.clipboard.writeText(t);toast('Кодът е копиран.')}catch(er){toast('Кодът е маркиран. Натисни Ctrl+C или „Копирай“.')}})}
+  else if(act==='mvl'){const t=$('#mv').value.trim();if(t)bring(t);else toast('Първо постави кода в полето.')}
+  else if(act==='mvs'){pack().then(t=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='moyat-pat-'+today()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)})}
+  else if(act==='xi')del('items',id);
+  else if(act==='xk')del('kon',id);
+  else if(act==='xp')del('plan',id);
+  else if(act==='xr')del('res',id);
+  else if(act==='xm')del('ms',id);
+  else if(act==='xb')del('books',id);
+  else if(act==='bk+'||act==='bk-'){const x=S.books[id];if(!x)return;const tot=+x.total||0;let n=(+x.done||0)+(act==='bk+'?1:-1);n=Math.max(0,tot?Math.min(tot,n):n);if(n!==(+x.done||0)){const h={...(x.h||{})},td=today();h[td]=(h[td]||0)+(n-(+x.done||0));if(!h[td])delete h[td];put('books',id,{...x,done:n,h});if(act==='bk+'&&tot&&n===tot)toast('Помагалото е готово! Браво!')}}
+  else if(act==='xg'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Натисни пак за изтриване';return}
+    const g=S.goals[id];const its=Object.entries(S.items).filter(([,x])=>x.g===id);del('goals',id,true);its.forEach(([k])=>del('items',k,true));
+    toast('Целта е изтрита.',()=>{put('goals',id,g);its.forEach(([k,x])=>put('items',k,x))})}
+});
+M.addEventListener('input',e=>{if(e.target.id==='kq'){kq=e.target.value;draw()}});
+M.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='kf'){kf=el.checked;draw();return}
+  if(el.id==='an-h'){ls('mp-hrs',Math.min(80,Math.max(1,Math.round(+el.value)||14)));draw();return}
+  if(el.id==='mvf'){const f=el.files[0];if(f)f.text().then(bring);return}
+  if(el.dataset.act==='it'){const x=S.items[el.dataset.id];if(x)put('items',el.dataset.id,{...x,done:el.checked,doneAt:el.checked?today():null});return}
+  if(el.dataset.act==='kd'){const x=S.kon[el.dataset.id];if(x)put('kon',el.dataset.id,{...x,done:el.checked,doneAt:el.checked?today():null});return}
+  const bk=el.closest('[data-bk]');if(bk&&el.dataset.f){const id=bk.dataset.bk,b=S.books[id];if(!b)return;if(el.dataset.f==='title'){const v=el.value.trim();if(v)put('books',id,{...b,title:v})}else{put('books',id,{...b,total:Math.max(0,Math.round(+el.value)||0)})}return}
+  const r=el.closest('[data-ms]');if(r&&el.dataset.f){const id=r.dataset.ms,m=S.ms[id];if(!m)return;const v=el.type==='checkbox'?el.checked:el.value.trim();if(el.dataset.f==='day'&&!v)return;if(el.dataset.f==='label'&&!v)return;put('ms',id,{...m,[el.dataset.f]:v})}
+});
+M.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,k=f.dataset.form,val=i=>(document.getElementById(i)?.value||'').trim(),clr=(...ids)=>ids.forEach(i=>{const x=document.getElementById(i);if(x)x.value=''});
+  if(k==='item'){const inp=f.querySelector('input');const t=inp.value.trim();if(!t)return;const g=f.dataset.g,mx=Math.max(0,...items(g).map(x=>x.order||0));inp.value='';put('items',uid(),{g,t,done:false,star:false,order:mx+1})}
+  else if(k==='kt'){const inp=f.querySelector('input');const t=inp.value.trim();if(!t)return;const gid=f.dataset.g||kSel,sec=f.dataset.sec,same=kons(gid).filter(x=>x.sec===sec);const so=same.length?same[0].so||0:0,mx=Math.max(0,...same.map(x=>x.order||0));inp.value='';put('kon',uid(),{s:gid,sec,so,t,sub:'',done:false,star:false,order:mx+1})}
+  else if(k==='ksec'){const g=val('ks-g'),n=val('ks-n'),t=val('ks-t');if(!g||!n||!t){toast('Попълни раздел и първа тема.');return}const so=Math.max(0,...kons(g).map(x=>x.so||0))+1;kSel=g;ls('mp-ks',g);clr('ks-n','ks-t');put('kon',uid(),{s:g,sec:n,so,t,sub:'',done:false,star:false,order:1})}
+  else if(k==='nb'){const g=f.dataset.g,t=val('nb-t-'+g);if(!t)return;const mx=Math.max(0,...books(g).map(b=>b.order||0));put('books',uid(),{g,title:t,pub:'',unit:val('nb-u-'+g)||'теми',total:Math.max(0,Math.round(+val('nb-n-'+g))||0),done:0,note:'',order:mx+1});clr('nb-t-'+g,'nb-n-'+g)}
+  else if(k==='man'){const mn=+val('man-m');if(!(mn>0)){toast('Въведи минути.');return}logMin(val('man-g'),mn,val('man-d')||today());clr('man-m');toast(hm(mn)+' записани.')}
+  else if(k==='goal'){const id=f.dataset.id,g=S.goals[id];if(!g)return;const d=Object.fromEntries(new FormData(f));const p=d.pct===''?null:Math.max(0,Math.min(100,+d.pct));put('goals',id,{...g,name:d.name.trim()||g.name,short:d.short.trim(),target:d.target.trim(),now:d.now.trim(),note:d.note.trim(),color:col(d.color),pct:p});toast('Запазено.')}
+  else if(k==='ng'){const n=val('ng-n');if(!n)return;const mx=Math.max(0,...goals().map(g=>g.order||0));put('goals',uid(),{name:n,short:n.slice(0,12),target:val('ng-t'),now:'',note:'',color:col(val('ng-c')),order:mx+1});clr('ng-n','ng-t')}
+  else if(k==='nm'){const l=val('nm-l'),d=val('nm-d');if(!l||!d){toast('Попълни име и дата.');return}put('ms',uid(),{label:l,day:d,g:val('nm-g'),tbc:false});clr('nm-l')}
+  else if(k==='np'){const fr=val('np-f'),to=val('np-t');if(!fr||!to||toMin(to)<=toMin(fr)){toast('Краят трябва да е след началото.');return}put('plan',uid(),{dow:+val('np-d'),from:fr,to,g:val('np-g'),note:val('np-n')});clr('np-n')}
+  else if(k==='nr'){const l=val('nr-l'),ps=parseParts(val('nr-p'));if(!l||!ps.length){toast('Дай име и поне една част, напр. „Reading 72“.');return}put('res',uid(),{g:val('nr-g'),label:l,day:val('nr-d'),parts:ps,note:val('nr-n'),ord:Date.now()});clr('nr-l','nr-p','nr-n')}
+});
+const onRoute=()=>{const h=location.hash.slice(1);if(h.startsWith('room-')){const id=h.slice(5);if(S.goals[id]&&T.phase==='idle'&&T.g!==id){T.g=id;saveT()}}};
+window.addEventListener('hashchange',()=>{onRoute();draw();window.scrollTo(0,0)});
+let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();draw()}},60000);
+onRoute();draw();setSync();boot();
+}
+</script>
+</body>
+</html>
