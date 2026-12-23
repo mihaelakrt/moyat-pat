@@ -23,7 +23,7 @@
    PICTURE seven rooms rendered in Blender (files in img/), cut open and stacked like a honeycomb; lamps on at night in dark mode
    COLOUR oak, marble, brass and glass in the scene; emerald for actions; each subject's own colour on its room
    TYPE Manrope for titles and figures + Inter for text (both Cyrillic)
-   LAYOUT laptop: apartment 2-3-2 with the countdown in its corner, stats bar, photo strip, then road, timer | routine; phone: 1-2-1-2-1 */
+   LAYOUT laptop: apartment 2-3-2 with the countdown in its corner, stats bar, photo strip, then road, timer | routine; phone: 1-2-1-2-1; a room fills the screen, its objects are the menu, glass panel over the window side (bottom sheet on phone) */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#16181d,#eef0f3);--mute:light-dark(#687080,#9aa1ad);--line:light-dark(#e7e9ed,#2a2d34);--soft:light-dark(#f3f4f6,#1b1d22);--card:light-dark(#ffffff,#16181c);--hero:light-dark(#eef6f2,#0f1d18);--pri:light-dark(#0e7a5b,#5fd0a6);--prit:light-dark(#ffffff,#0b1f18);--acc:light-dark(#ea5f2f,#ff8a5c);--sh:light-dark(0 1px 2px #1018280a,0 1px 2px #0000)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -58,7 +58,7 @@ button{cursor:pointer}
 .comb{position:relative;margin:0 auto;width:min(100%,1180px,calc((100vh - 120px)*1.58));min-width:min(100%,640px)}
 .hx{position:absolute;display:block;pointer-events:none;text-decoration:none;color:var(--ink)}
 .hx .pic{display:block;aspect-ratio:9.404/7.654;clip-path:polygon(0 32.2%,48.1% 0,100% 34.7%,100% 67.8%,51.9% 100%,0 65.3%);pointer-events:auto;transition:transform .35s cubic-bezier(.2,.8,.3,1),filter .35s;background:light-dark(#dcebf7,#16203f)}
-.pic img,.shot img,.rhero img{display:block;width:100%;height:100%;object-fit:cover}
+.pic img,.shot img{display:block;width:100%;height:100%;object-fit:cover}
 .hx:hover,.hx:focus-visible{z-index:3;outline:none}
 .hx:hover .pic,.hx:focus-visible .pic{transform:translateY(-2%) scale(1.045);filter:brightness(1.07) saturate(1.05)}
 .rl{position:absolute;z-index:2;left:51.5%;top:82%;transform:translate(-50%,-50%);pointer-events:auto;display:flex;gap:6px;align-items:center;padding:5px 11px 5px 9px;border-radius:999px;background:color-mix(in srgb,var(--card) 93%,transparent);box-shadow:0 2px 10px #0000002e;font-size:14px;font-weight:600;white-space:nowrap}
@@ -114,12 +114,137 @@ button{cursor:pointer}
 .cols div{display:grid;justify-items:center;gap:4px;font-size:12.5px;text-align:center}
 .cols i{display:block;width:min(100%,24px);min-height:2px;border-radius:4px 4px 0 0;background:var(--pri)}
 .cols small{color:var(--mute);font-size:12.5px}
-.rhero{position:relative;height:clamp(260px,46vw,600px);background:color-mix(in srgb,var(--c) 30%,var(--card));overflow:hidden}
-.rhero>span{position:absolute;inset:0}
-.rhero img{object-position:50% 62%}
-.rhero .back{position:absolute;left:max(4vw,16px);top:16px;margin:0;padding:9px 16px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;box-shadow:0 2px 12px #0003}
-.rhero+.wrap{padding-top:0}
-.rhero+.wrap .rhead{position:relative;z-index:2;margin-top:-46px;padding:18px 22px;border-radius:22px;background:var(--card);box-shadow:0 6px 26px #0000001f;border:1px solid var(--line)}
+/* inside a room */
+.inroom{overflow:hidden}
+.inroom .top{position:fixed;right:0;top:0;padding:16px;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.inroom .brand,.inroom .tabs{display:none}
+.inroom .sync{background:var(--card);padding:9px 14px;border-radius:999px;box-shadow:0 2px 12px #0003}
+.stage{position:relative;height:100vh;height:100dvh;overflow:hidden;background:color-mix(in srgb,var(--c) 30%,var(--card))}
+.scene{position:absolute;transform-origin:0 0;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+.scene::after{content:"";position:absolute;inset:0;background:light-dark(#0000,#0a102068)}
+.scene>span{position:absolute;inset:0;animation:enter .8s cubic-bezier(.2,.7,.2,1)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes enter{from{opacity:0;transform:scale(1.14)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes ping{70%,100%{box-shadow:0 0 0 13px #fff0}}
+.rnav{position:absolute;left:16px;top:16px;z-index:3;display:flex;gap:8px}
+.rb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 2px 12px #0003}
+.rb.sq{width:42px;padding:0;flex:none}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp{position:absolute;z-index:1;display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 15px 5px 6px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 4px 18px #0005;transition:opacity .3s,scale .2s}
+.sp i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;box-shadow:0 0 0 0 #ffffffb0;animation:ping 2.6s infinite}
+.sp .ic{width:18px;height:18px}
+.sp:hover{scale:1.06}
+.zoomed .sp{opacity:0;visibility:hidden}
+.rpan{position:absolute;z-index:2;left:16px;top:72px;max-height:calc(100% - 88px);overflow:auto;overscroll-behavior:contain;padding:20px;border-radius:24px;background:color-mix(in srgb,var(--card) 93%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 50px #0005;scrollbar-width:thin;transition:width .45s cubic-bezier(.3,.7,.2,1)}
+.rpan.in>*{animation:rise .4s both}
+.rh{display:flex;gap:14px;align-items:center}
+.rh h1{font-size:23px}
+.rst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.rst div{display:grid;justify-items:center;text-align:center;padding:9px 4px;border-radius:14px;background:var(--soft);font-size:12.5px;line-height:1.3;color:var(--mute)}
+.rst b{font:800 21px Manrope,sans-serif;color:var(--ink)}
+.now{display:grid;gap:4px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--c) 80%,#000);color:#fff}
+.now small{font-size:13px;font-weight:600}
+.now strong{font:700 18px/1.3 Manrope,sans-serif}
+.now .row{margin-top:10px;display:flex;gap:8px}
+.now .num{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+.nb{border:0;min-height:44px;border-radius:13px;padding:0 14px;font-weight:700;background:#fff;color:#16181d;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.nb.go{flex:1;white-space:nowrap}
+.nb.alt{background:#ffffff30;color:#fff;width:46px;padding:0;flex:none}
+.now :focus-visible{outline-color:#fff}
+.mini{margin-top:8px}
+.mini li{padding:5px 0}
+.rmore{display:flex;align-items:center;justify-content:center;min-height:42px;margin-top:8px;border-radius:13px;background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none}
+.rvh{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.rvh h2{font-size:21px;flex:1}
+.rvh .rb{box-shadow:none;background:var(--soft)}
+.rvb{display:grid;gap:14px}
+.rvb .chip small{opacity:.8;font-weight:600}
+.skin{border-radius:16px;padding:8px 16px}
+.sk-mat{background:#1f3b31;color:#f4f7f0;border:9px solid #7a5433;--line:#ffffff26;--mute:#c9d8cf;--c:#f0d98a;--card:#1f3b31;--soft:#ffffff1f}
+.sk-it{background:#0d1526;color:#dfe8ff;--line:#ffffff1c;--mute:#9db0d6;--c:#62a5ff;--card:#0d1526;--soft:#ffffff1a;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:14.5px}
+.sk-it::before{content:"";display:block;width:10px;height:10px;margin:6px 0 8px;border-radius:50%;background:#ff5f57;box-shadow:17px 0 #febc2e,34px 0 #28c840}
+.skin .ck:checked::after{border-color:#10201a}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cov{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;aspect-ratio:3/4;padding:14px 12px 14px 22px;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#0005 0 9px,#fff3 9px 11px,#0000 11px),var(--h);color:#fff;text-align:center;cursor:pointer;box-shadow:0 8px 20px #0004;transition:translate .2s;overflow:hidden}
+.cov:hover{translate:0 -5px}
+.cov::after{content:"";position:absolute;inset:9px 9px 9px 19px;border:1px solid #ffffff66;border-radius:3px;pointer-events:none}
+.cov b{font:700 clamp(13px,1.5vw,18px)/1.25 Georgia,serif;overflow-wrap:break-word}
+.cov small{font:italic 13px/1.3 Georgia,serif}
+.cov .ck{position:absolute;right:15px;top:15px;z-index:1;background:#0004;border-color:#fff;margin:0}
+.cov .ck:checked{background:#f2c14e;border-color:#f2c14e}
+.cov .ck:checked::after{border-color:#2a1c00}
+.cov.done::after{border:2px solid #f2c14e}
+.steps{display:flex;flex-wrap:wrap;gap:6px;counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;padding:8px 13px;border-radius:12px;background:color-mix(in srgb,var(--c) 13%,var(--card));font-weight:600;font-size:14px}
+.steps li::before{content:counter(s) ". "}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:10px}
+.flip{display:grid;align-content:center;justify-items:center;gap:6px;min-height:104px;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
+.flip b{font-size:14px;line-height:1.3}
+.flip .ans{display:none;font:500 17px/1.45 Cambria,Georgia,serif;overflow-wrap:anywhere}
+.flip .q{color:var(--c);font-size:13px;font-weight:700}
+.flip[aria-expanded=true]{background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:var(--c)}
+.flip[aria-expanded=true] .ans{display:block}
+.flip[aria-expanded=true] .q{display:none}
+.flip[aria-expanded=true] b{color:var(--mute);font-weight:600}
+.code .ans{font:600 13.5px/1.5 ui-monospace,Consolas,Menlo,monospace}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.25;margin:0 3px}
+.fr>span:first-child{border-bottom:1.5px solid;padding:0 4px}
+.part{border-radius:16px;background:var(--soft);padding:12px 14px}
+.part summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;cursor:pointer;list-style:none;font-weight:700}
+.part summary::-webkit-details-marker{display:none}
+.pbar{grid-column:1/-1;position:relative;height:12px;border-radius:6px;background:var(--line)}
+.pbar i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.pbar u{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--ink)}
+.call{display:grid;gap:12px;justify-items:center;text-align:center;padding:22px 18px;border-radius:20px;background:#a3121c;color:#fff}
+.call strong{font:700 19px/1.4 Manrope,sans-serif;text-wrap:balance}
+.call .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.path{list-style:none;margin:0;padding:0}
+.path li{position:relative;padding:0 0 14px}
+.path li:not(:last-child)::before{content:"";position:absolute;left:14px;top:26px;bottom:-4px;width:3px;background:color-mix(in srgb,var(--c) 32%,var(--card))}
+.path li.done::before{background:var(--c) !important}
+.path label{display:flex;gap:14px;align-items:center;min-height:44px;cursor:pointer}
+.path .ck{position:relative;width:31px;height:31px}
+.path li.cur label{padding:10px 14px 10px 0;font-weight:700;font-size:17px}
+.path li.cur .ck{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 25%,transparent)}
+.path li.done span{color:var(--mute)}
+.dts{display:grid;gap:10px}
+.dts div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:16px;background:#17457c;color:#fff;background-image:linear-gradient(#ffffff14 1px,#0000 1px),linear-gradient(90deg,#ffffff14 1px,#0000 1px);background-size:16px 16px}
+.dts b{font:800 30px/1 Manrope,sans-serif;text-align:center}
+.dts b small{display:block;font:600 12.5px Inter,sans-serif;margin-top:3px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:14px}
+.dip{position:relative;display:grid;align-content:center;justify-items:center;gap:10px;aspect-ratio:4/3;padding:14px;text-align:center;font:700 14.5px/1.3 Georgia,serif;cursor:pointer;border-radius:4px;border:2px dashed color-mix(in srgb,var(--ink) 28%,transparent);color:var(--mute);overflow:hidden}
+.dip.done{background:#fffdf6;color:#2b2415;border:7px solid #b98a3a;box-shadow:0 6px 16px #0003}
+.dip .ck{margin:0}
+.dip.done .ck{background:#b3202a;border-color:#b3202a;width:30px;height:30px}
+.cups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:12px}
+.cup{display:grid;justify-items:center;gap:4px;padding:16px 10px;border-radius:18px;background:var(--soft);text-align:center;font-size:13.5px;color:var(--mute)}
+.cup svg{width:56px;height:56px}
+.cup b{color:var(--ink);font-size:15px}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.kan>div{display:grid;gap:8px;padding:10px;border-radius:16px;background:var(--soft)}
+.kan h3{padding:4px 4px 2px}
+.tk{display:grid;gap:9px;padding:12px;border-radius:12px;background:var(--card);box-shadow:var(--sh);font-size:14.5px;line-height:1.4;border-left:4px solid var(--c)}
+.tk .row{display:flex;gap:6px}
+.tk .btn{padding:0 11px;min-height:36px;font-size:13.5px}
+#rnote{width:100%;min-height:200px;padding:16px;border-radius:14px;border:0;background:#fff6c9;color:#3b3208;resize:vertical;line-height:1.6}
+.rpan .timer{display:grid;gap:14px;justify-items:center}
+.m1{font-variant-numeric:tabular-nums}
+@media(max-width:819px){
+ .rpan{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:64%;padding:16px;border-radius:22px;transition:none}
+ .zoomed .rpan{max-height:80%}
+ .rnav{left:10px;top:10px}.inroom .top{padding:10px}.inroom .sync{font-size:0;gap:0;padding:13px}
+ .rh h1{font-size:19px}.rh .rg{scale:.8;margin:-6px}.rst{margin:10px 0;gap:6px}.rst div{padding:6px 3px}.rst b{font-size:18px}
+ .now{padding:13px}.now strong{font-size:16.5px}
+ .mini li:nth-child(n+3){display:none}
+ .sp{font-size:12.5px;gap:6px;padding:4px 11px 4px 5px;min-height:40px}.sp i{width:28px;height:28px}
+ .rvb .chips,.covers{display:flex;flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.rvb .chips::-webkit-scrollbar,.covers::-webkit-scrollbar{display:none}.rvb .chip{flex:none;white-space:nowrap}
+ .covers{gap:12px;padding-bottom:16px}.cov{flex:none;width:44%}.cov b{font-size:15.5px}.cov .ck{right:14px;top:14px}
+ .kan{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:819px){body #toast{left:8px;right:8px;width:auto;max-width:none;transform:none;justify-content:space-between}#tundo{flex:none}body.inroom #toast{top:60px;bottom:auto}}
+@media(min-width:820px) and (max-height:760px){.rpan{padding:16px}.rst{margin:10px 0}.rst div{padding:6px 4px}.mini li:nth-child(n+3){display:none}.rh h1{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.scene,.rpan,.sp,.cov{transition:none}.scene>span,.rpan.in>*,.sp i{animation:none}}
 @media(max-width:700px){.stat{flex:1;min-width:0}.stat .num{font-size:22px}.hstats{width:100%}}
 .road{position:relative;height:190px}
 .road svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -257,8 +382,6 @@ summary:hover{color:var(--ink)}
 .kall .num{font-size:34px;font-weight:800;color:var(--c)}
 .kall .prog{flex:1;height:10px;background:var(--card)}
 .back{display:inline-flex;gap:6px;align-items:center;font-weight:600;text-decoration:none;margin-bottom:16px}
-.rhead{display:flex;gap:18px;align-items:center;margin-bottom:22px}
-.rhead h1{margin-bottom:6px}
 .empty{padding:16px;background:var(--soft);border-radius:14px;color:var(--mute);font-size:15px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:30;box-shadow:0 8px 28px #0003;max-width:calc(100vw - 32px)}
 #toast button{background:var(--pri);color:var(--prit);border:0;border-radius:10px;padding:8px 12px;font-weight:600}
@@ -436,8 +559,8 @@ function paintT(){
   document.title=T.phase==='idle'?'Моят път до юни':txt+' · '+(T.phase==='break'?'Почивка':G(T.g).short||'Учене');
   if(!clk)return;
   clk.textContent=txt;
-  const L=2*Math.PI*104;$('#tarc').style.strokeDasharray=L;$('#tarc').style.strokeDashoffset=L*(1-left/total);
-  $('#tphase').textContent=T.phase==='break'?'Почивка':T.phase==='idle'?'Готова за старт':(T.paused?'На пауза · ':'')+(G(T.g).name);
+  const L=2*Math.PI*104,arc=$('#tarc');if(arc){arc.style.strokeDasharray=L;arc.style.strokeDashoffset=L*(1-left/total)}
+  $('#tphase').textContent=T.phase==='break'?'Почивка':T.phase==='idle'?'На старт':(T.paused?'На пауза · ':'')+(G(T.g).name);
 }
 setInterval(tick,500);
 function timerCard(tsel){const t=today(),tday=minsBy(t,t),tmx=Math.max(1,...Object.values(tday)),tdm=Object.values(tday).reduce((a,b)=>a+b,0);
@@ -494,23 +617,121 @@ V.dnes=()=>{
   const bcard=`<section class="card" style="margin-top:18px"><h2>Помагала</h2>${bks.length?`<div class="books">${bks.map(bookRow).join('')}</div><p class="small mute" style="margin-top:12px">Натисни +1 след всяка решена тема или вариант. Темпото показва колко трябва да решаваш седмично, за да го довършиш до изпита.</p>`:`<p class="empty">Добави помагалата си в „Цели“, под всяка цел.</p>`}</section>`;
   return hero+`<div class="wrap">${road}<div class="grid">${timerCard(T.g&&S.goals[T.g]?T.g:'')}${side}</div>${low}${bcard}</div>`;
 };
-V.room=id=>{
-  if(!S.goals[id])return `<div class="wrap"><a href="#dnes" class="back">← Към апартамента</a><p class="empty">Тази стая я няма.</p></div>`;
-  const g=G(id),c=col(g.color),p=roomP(id),ka=kons(id),bk=books(id),nx=upcoming().find(m=>m.g===id),secs=[...new Set(ka.map(k=>k.sec))],kd=ka.filter(k=>k.done).length;
-  return `<section class="rhero" style="--c:${c}"><span data-img="${pic(id,goals().findIndex(x=>x.id===id))}-eye"></span><a href="#dnes" class="back">← Към апартамента</a></section><div class="wrap" style="--c:${c}">
-   <div class="rhead">${ringSvg(pc(p),c,84)}<div><h1>${esc(g.name)}</h1><p class="mute">${nx?`${esc(nx.label)} ${cdText(nx)} · ${fmt(nx.day)}`:'Няма дата за изпит'}${g.target?' · цел: '+esc(g.target):''}</p></div></div>
-   <div class="grid">
-    <div class="side">
-     ${ka.length?`<p class="small mute">Конспект: ${kd} от ${ka.length} теми научени${g.knote?' · '+esc(g.knote):''}</p>`:''}
-     ${secs.map((sec,i)=>{const its=ka.filter(k=>k.sec===sec);return kCard(g,sec,its,its,i)}).join('')}
-     <section class="card"><h2>Задачи</h2><dl class="tn"><div><dt>Цел</dt><dd>${esc(g.target||'—')}</dd></div><div><dt>Сега</dt><dd>${esc(g.now||'—')}</dd></div></dl>${taskList(g)}${g.note?`<p class="note">${esc(g.note)}</p>`:''}</section>
-     ${bk.length?`<section class="card"><h2>Помагала</h2><div class="books">${bk.map(bookRow).join('')}</div></section>`:''}
-    </div>
-    <div class="side">${timerCard(T.g&&S.goals[T.g]?T.g:'')}
-     <p class="small mute">Процентът на стаята идва от конспекта (с двойна тежест), задачите и помагалата с въведен брой.</p>
-    </div>
-   </div></div>`;
+/* ---------- inside a room: the picture fills the screen and its objects open things ---------- */
+const I={back:'<path d="M15 5l-7 7 7 7"/>',fwd:'<path d="M9 5l7 7-7 7"/>',book:'<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',list:'<path d="M4 6l1.5 1.5L8 5M4 12.5L5.5 14 8 11.5M4 19l1.5 1.5L8 18M12 6h8M12 13h8M12 19.500h8"/>',bars:'<path d="M5 20v-8M12 20V4M19 20v-5"/>',phone:'<path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/>',board:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 21l2-5M16 21l-2-5M7 9h6M7 12h9"/>',sigma:'<path d="M18 7V4H6l7 8-7 8h12v-3"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',abv:'<path d="M3 18L8 6l5 12M5 14h6M16 18V9h3a2.3 2.3 0 0 1 0 4.500h-3 3.500a2.3 2.3 0 0 1 0 4.500z"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>',route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',medal:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',cup:'<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.5 5M17 6h3c0 3-1 5-3.5 5M12 15v4M8 21h8"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',ok:'<path d="M5 13l4.5 4.500L19 7"/>',next:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+/* [view, label, icon, x %, y % on the picture] */
+const SPOTS={
+  cae:[['parts','Части на изпита','bars',61,31],['books','Помагала','book',78,42],['talk','Speaking','phone',93,34],['timer','Таймер','clock',61,58],['all','Задачи','list',77,67]],
+  mat:[['all','Дъска с теми','board',61,34],['cards','Формули','sigma',92,43],['timer','Таймер','clock',79,66],['books','Помагала','book',95,62]],
+  it:[['all','Модули','board',57,33],['cards','Код и функции','code',55,50],['books','Помагала','book',91,48],['timer','Таймер','clock',72,70]],
+  bel:[['shelf','Автори и творби','book',60,37],['ezik','Правопис и език','abv',89,31],['timer','Таймер','clock',87,46],['ese','Есе и съчинение','pen',79,72],['books','Помагала','list',68,60]],
+  tu:[['path','Път до приема','route',54,47],['dates','Дати','cal',72,34],['timer','Таймер','clock',86,54],['books','Теми на ТУ','book',55,70]],
+  cert:[['wall','Стена с дипломи','medal',77,36],['cups','Трофеи','cup',55,48],['timer','Таймер','clock',87,66]],
+  medi:[['kanban','Дъска със задачи','board',65,46],['note','Бележки','pen',78,33],['timer','Таймер','clock',91,54]]};
+const spotsOf=id=>SPOTS[id]||[['all','Теми и задачи','list',62,36],['books','Помагала','book',82,44],['timer','Таймер','clock',72,66]];
+const ALLV={tu:'path',cert:'wall',medi:'kanban'},WIDE=['all','shelf','cards','wall','kanban','cups','ezik'];
+const rt=()=>{const [id,k='']=location.hash.slice(6).split('/');return {id,k}};
+let roff=0,rsec={},talkI=Math.floor(Math.random()*12),m1End=0;
+const UOE=['Multiple-choice cloze','Open cloze','Word formation','Key word transformations'];
+function caeParts(){const rs=Object.values(S.res).filter(r=>r.g==='cae').sort((a,b)=>(a.ord||0)-(b.ord||0));
+  return ['Reading','Use of English','Writing','Listening','Speaking'].map(n=>{let v=null;rs.forEach(r=>{const ps=r.parts||[],e=ps.find(q=>q.n===n&&+q.max>0);if(e)v=e.v/e.max*100;else if(n==='Use of English'){const s=ps.filter(q=>UOE.includes(q.n)&&+q.max>0);if(s.length)v=s.reduce((a,q)=>a+ +q.v,0)/s.reduce((a,q)=>a+ +q.max,0)*100}});return {n,v}})}
+/* what to do next: starred, then started, then the weakest exam part, then the order of the list */
+function queue(g){const w=g.id==='cae'?caeParts().filter(p=>p.v!=null).sort((a,b)=>a.v-b.v)[0]:null;
+  const a=[...kons(g.id).filter(k=>!k.done).map(k=>({...k,ty:'kd',sm:k.sub||''})),...items(g.id).filter(x=>!x.done).map(x=>({...x,ty:'it',sm:w&&x.t.startsWith(w.n)?`Най-слабата ти част: ${Math.round(w.v)}%`:''}))];
+  const r=x=>x.star?0:x.doing?1:w&&x.ty==='it'&&x.t.startsWith(w.n)?2:3;
+  return a.map((x,i)=>[r(x),i,x]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(z=>z[2])}
+function tickOne(ty,id,on){const c=ty==='kd'?'kon':'items',x=S[c][id];if(!x)return;put(c,id,{...x,done:on,doneAt:on?today():null});if(on&&view()==='room')toast('Готово: '+x.t,()=>put(c,id,x))}
+
+function rhome(g){const x=pace().find(y=>y.g.id===g.id),nx=x.nx,q=queue(g),i=q.length?roff%q.length:0,n=q[i],rest=q.filter((_,j)=>j!==i).slice(0,4),run=T.phase!=='idle',mine=run&&T.g===g.id;
+  return `<div class="rh">${ringSvg(pc(roomP(g.id)),col(g.color),68)}<div><h1>${esc(g.name)}</h1><p class="small mute">${nx?esc(nx.label)+' · '+fmt(nx.day):g.target?'Цел: '+esc(g.target):'Без дата за изпит'}</p></div></div>
+  <div class="rst">${nx?`<div><b>${Math.max(0,diff(today(),nx.day))}</b>дни</div>`:`<div><b>${x.done}</b>готови</div>`}<div><b>${x.left}</b>остават</div><div><b>${x.weeks&&x.left?r1(x.need):'—'}</b>на седмица</div></div>
+  ${n||mine?`<div class="now">${mine?`<small id="tphase"></small><div class="num" id="tclock"></div>${n?`<strong>${esc(n.t)}</strong>`:''}<div class="row"><button type="button" class="nb go" id="rgo" data-act="tgo">${T.paused?'Продължи':'Пауза'}</button>${T.phase==='work'?'<button type="button" class="nb" data-act="tstop">Спри и запиши</button>':'<button type="button" class="nb" data-act="tskip">Край на почивката</button>'}</div>`
+    :`<small>Сега</small><strong>${esc(n.t)}</strong>${n.sm?`<small>${esc(n.sm)}</small>`:''}<div class="row">${run?`<a class="nb go" style="text-decoration:none" href="#room-${esc(T.g)}">Таймерът върви: ${esc(G(T.g).short||'Общо')}</a>`:`<button type="button" class="nb go" id="rgo" data-act="rgo" data-id="${esc(g.id)}">${ic('play')}Започни ${T.w} мин</button>`}<button type="button" class="nb alt" data-act="rdone" data-ty="${n.ty}" data-id="${esc(n.id)}" aria-label="Отметни като готово" title="Готово">${ic('ok')}</button>${q.length>1?`<button type="button" class="nb alt" id="rnx" data-act="rnext" aria-label="Предложи друго" title="Друго">${ic('next')}</button>`:''}</div>`}</div>`
+   :`<div class="now"><small>${x.total?'Всичко тук е готово!':'Още няма задачи'}</small><strong>${x.total?'Браво! Избери друга стая.':'Добави първата си задача.'}</strong></div>`}
+  ${rest.length?`<ul class="list check mini">${rest.map(r=>`<li><label><input type="checkbox" class="ck" data-act="${r.ty}" data-id="${esc(r.id)}"><span>${esc(r.t)}</span></label></li>`).join('')}</ul>`:''}
+  <a class="rmore" href="#room-${esc(g.id)}/${ALLV[g.id]||'all'}">${q.length>5?`Всички ${q.length}`:x.total?'Виж всичко':'Добави задача'}</a>`}
+
+const addItem=(g,ph)=>`<form class="f" data-form="item" data-g="${esc(g.id)}"><input type="text" id="ni-${esc(g.id)}" placeholder="${ph}" aria-label="${ph}"><button class="btn sm">Добави</button></form>`;
+const secName=s=>s.replace(/^Модул \d+ · /,'');
+const chips=(act,arr,cur)=>`<div class="chips" role="group">${arr.map(([v,l,n])=>`<button type="button" class="chip" id="ch-${act}-${esc(v)}" data-act="${act}" data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}${n?` <small>${n}</small>`:''}</button>`).join('')}</div>`;
+const THEMES=k=>k.sec!=='Езикови компетентности'&&k.sec!=='Аргументативен текст';
+function secs(g,fn,tasks){const ks=kons(g.id).filter(fn||(()=>true)),names=[...new Set(ks.map(k=>k.sec))],of=s=>ks.filter(k=>k.sec===s),it=items(g.id);
+  const arr=names.map(s=>[s,secName(s),of(s).filter(k=>k.done).length+'/'+of(s).length]);if(tasks)arr.push(['','Задачи',it.length?it.filter(x=>x.done).length+'/'+it.length:'']);
+  let cur=rsec[g.id];if(cur===undefined||!arr.some(a=>a[0]===cur)){const f=names.find(s=>of(s).some(k=>!k.done));cur=f!==undefined?f:names.length?names[0]:''}
+  return {arr,cur,its:of(cur),names}}
+const topicRows=(g,sec,its,skin)=>`<div class="${skin}"><ul class="list check">${its.map(k=>`<li${k.done?' class="done"':''}><label><input type="checkbox" class="ck" id="k-${esc(k.id)}" data-act="kd" data-id="${esc(k.id)}"${k.done?' checked':''}><span><span>${esc(k.t)}</span>${k.sub?`<small>${esc(k.sub)}</small>`:''}</span></label><button type="button" class="ghost${k.star?' on':''}" data-act="kstar" data-id="${esc(k.id)}" aria-pressed="${!!k.star}" aria-label="Трудна тема" title="Трудна: излиза първа">★</button></li>`).join('')}</ul></div>
+  <form class="f" data-form="kt" data-g="${esc(g.id)}" data-sec="${esc(sec)}"><input type="text" id="kt-r" placeholder="Добави тема" aria-label="Нова тема"><button class="btn sm">Добави</button></form>`;
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const CARDS={
+ mat:[['Геометрия',[['Скаларно произведение','a·b = |a|·|b|·cos φ = x₁x₂ + y₁y₂'],['Дължина на вектор','|a| = √(x² + y²)'],['Разстояние между две точки','√((x₂ − x₁)² + (y₂ − y₁)²)'],['Среда на отсечка','('+fr('x₁ + x₂','2')+' ; '+fr('y₁ + y₂','2')+')'],['Права през две точки',fr('x − x₁','x₂ − x₁')+' = '+fr('y − y₁','y₂ − y₁')],['Перпендикулярни прави','k₁·k₂ = −1'],['Разстояние от точка до права','d = '+fr('|Ax₀ + By₀ + C|','√(A² + B²)')],['Окръжност с център (a; b)','(x − a)² + (y − b)² = r²']]],
+  ['Анализ',[['Теорема на Безу','Остатъкът на P(x) при деление на (x − a) е P(a)'],['Реципрочно уравнение','t = x + '+fr('1','x')+' ; x² + '+fr('1','x²')+' = t² − 2'],['Нютонов бином: общ член','C(n, k)·aⁿ⁻ᵏ·bᵏ'],['Сума на геометрична прогресия','Sₙ = a₁·'+fr('qⁿ − 1','q − 1')+', q ≠ 1'],['Безкрайно намаляваща прогресия','S = '+fr('a₁','1 − q')+', |q| < 1'],['Основна граница при x → 0',fr('sin x','x')+' → 1'],['Числото e','(1 + '+fr('1','n')+')ⁿ → e']]],
+  ['Производни',[['Степен','(xⁿ)′ = n·xⁿ⁻¹'],['Произведение','(u·v)′ = u′v + uv′'],['Частно','('+fr('u','v')+')′ = '+fr('u′v − uv′','v²')],['Синус и косинус','(sin x)′ = cos x ; (cos x)′ = −sin x'],['eˣ и ln x','(eˣ)′ = eˣ ; (ln x)′ = '+fr('1','x')],['Съставна функция','(f(g(x)))′ = f′(g(x))·g′(x)'],['Допирателна в x₀','y = f(x₀) + f′(x₀)(x − x₀)'],['Локален екстремум','f′(x₀) = 0 и f′ сменя знака си'],['Инфлексна точка','f″(x₀) = 0 и f″ сменя знака си']]],
+  ['Вероятности',[['Независими събития','P(A∩B) = P(A)·P(B)'],['Условна вероятност','P(A|B) = '+fr('P(A∩B)','P(B)')],['Пълна вероятност','P(A) = Σ P(Hᵢ)·P(A|Hᵢ)'],['Формула на Бейс','P(Hₖ|A) = '+fr('P(Hₖ)·P(A|Hₖ)','P(A)')],['Математическо очакване','E(X) = Σ xᵢ·pᵢ'],['Дисперсия','D(X) = E(X²) − (E(X))²'],['Биномно разпределение','P(X = k) = C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ'],['Стандартизиране','z = '+fr('x − μ','σ')]]]],
+ it:[['Таблици',[['Условие','=IF(условие; ако да; ако не)'],['Сума с условие','=SUMIF(диапазон; критерий; сума)'],['Брой с условие','=COUNTIF(диапазон; критерий)'],['Търсене в таблица','=VLOOKUP(търсено; таблица; колона; FALSE)'],['Вноска по заем','=PMT(лихва за период; брой вноски; −заем)'],['Абсолютен адрес','$A$1']]],
+  ['SQL',[['Избери записи','SELECT име FROM ученици WHERE клас = 12;'],['Подреди','ORDER BY успех DESC'],['Групирай и преброй','SELECT клас, COUNT(*) FROM ученици GROUP BY клас;'],['Добави запис','INSERT INTO ученици (име, клас) VALUES (\'Ана\', 12);'],['Промени','UPDATE ученици SET клас = 12 WHERE id = 5;'],['Свържи две таблици','a JOIN b ON a.id = b.a_id']]],
+  ['HTML и CSS',[['Връзка','&lt;a href="…"&gt;текст&lt;/a&gt;'],['Картина','&lt;img src="…" alt="…"&gt;'],['Таблица','&lt;table&gt; &lt;tr&gt; &lt;td&gt;'],['Списък с точки','&lt;ul&gt; &lt;li&gt;…&lt;/li&gt; &lt;/ul&gt;'],['Клас в CSS','.ime { color: red; }'],['Id в CSS','#ime { color: red; }'],['Подреждане в ред','display: flex;']]],
+  ['Мултимедия',[['RGB и CMYK','RGB: екран. CMYK: печат.'],['Растер и вектор','Растер: пиксели. Вектор: фигури, мащабират се без загуба.'],['Размер на картина','ширина × височина × битове / 8 = байтове'],['Размер на звук (WAV)','честота × битове × канали × секунди / 8 = байтове'],['Без загуба','PNG, FLAC, ZIP'],['Със загуба','JPEG, MP3, MP4']]]]};
+const TALK=['Some people say that exams show how well we remember, not how well we think. How far do you agree?','Describe a place where you study best. What makes it work for you?','Is it better to be very good at one thing or fairly good at many?','What might be difficult about moving to another country to study?','Should school start later in the morning? Give two reasons and an example.','Talk about a piece of technology you could not do without for a week.','How do friendships change when people leave school?','Is failure a good teacher? Speculate about when it is not.','Which is more important in a job: the salary, the people or the purpose?','What could cities do to become better places for young people?','Do we rely too much on artificial intelligence when we learn?','Compare learning a language in a classroom with learning it abroad.'];
+const COVER=['#7b2d3b','#274a63','#6a4b22','#45406b','#2b5e4c','#8c3357','#23585f','#5b3a29','#4a5a2a'];
+const cupSvg=l=>{const c=['var(--line)','#b0713a','#8e9aa8','#d9a520'][l];return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="${c}"><path d="M7 3h10v7a5 5 0 0 1-10 0z"/><path d="M7 5H4c0 3 1 5 3.5 5M17 5h3c0 3-1 5-3.5 5" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M11 14h2v4h-2zM8 18h8v3H8z"/></svg>`};
+
+const RV={
+  all:g=>{const s=secs(g,null,true),t=s.cur==='';return `${s.names.length?chips('rsec',s.arr,s.cur):''}${t?taskList(g):topicRows(g,s.cur,s.its,'skin sk-'+g.id)}`},
+  shelf:g=>{const s=secs(g,THEMES,false);if(!s.names.length)return RV.all(g);const n=s.names.indexOf(s.cur);
+    return `${chips('rsec',s.arr,s.cur)}<div class="covers">${s.its.map(k=>`<label class="cov${k.done?' done':''}" style="--h:${COVER[n%9]}"><input type="checkbox" class="ck" id="k-${esc(k.id)}" data-act="kd" data-id="${esc(k.id)}"${k.done?' checked':''}><b>${esc(k.t)}</b><small>${esc(k.sub||'')}</small></label>`).join('')}</div><p class="small mute">Натисни корица, когато научиш творбата.</p>`},
+  ezik:g=>{const i=kons(g.id).filter(k=>k.sec==='Езикови компетентности');return i.length?topicRows(g,'Езикови компетентности',i,''):RV.all(g)},
+  ese:g=>{const i=kons(g.id).filter(k=>k.sec==='Аргументативен текст');return `<ol class="steps"><li>Теза</li><li>Аргумент и пример</li><li>Втори аргумент</li><li>Заключение</li></ol>${i.length?topicRows(g,'Аргументативен текст',i,''):''}`},
+  parts:g=>{const ps=caeParts(),t=+g.pct||0;return `${ps.map((p,i)=>{const its=items(g.id).filter(x=>x.t.startsWith(p.n)),op=its.filter(x=>!x.done).length;return `<details class="part" id="pt-${i}"><summary><span>${p.n}</span><span>${p.v==null?'<span class="mute small">няма резултат</span>':Math.round(p.v)+'%'}</span><span class="pbar"><i style="width:${p.v||0}%"></i>${t?`<u style="left:${t}%"></u>`:''}</span><span class="small mute" style="font-weight:500">${op?(op===1?'1 задача':op+' задачи'):'без задачи'}</span></summary>${its.length?`<ul class="list check" style="margin-top:8px">${its.map(x=>`<li${x.done?' class="done"':''}><label><input type="checkbox" class="ck" data-act="it" data-id="${esc(x.id)}"${x.done?' checked':''}><span>${esc(x.t)}</span></label></li>`).join('')}</ul>`:''}</details>`}).join('')}<p class="small mute">${t?`Чертичката е целта ти: ${t}%. `:''}<a href="#rezultati">Добави резултат</a></p>`},
+  talk:g=>{const its=items(g.id).filter(x=>x.t.startsWith('Speaking'));return `<div class="call"><strong lang="en">${TALK[talkI%TALK.length]}</strong><div class="row"><button type="button" class="nb m1" id="m1" data-act="min1">Говори 1 минута</button><button type="button" class="nb alt" id="tkn" data-act="talk" aria-label="Друга тема" title="Друга тема">${ic('next')}</button></div></div>
+    <ol class="steps"><li>Интервю, 2 мин</li><li>Снимки, 4 мин</li><li>Обща задача, 4 мин</li><li>Дискусия, 5 мин</li></ol>${its.length?`<ul class="list check">${its.map(x=>`<li${x.done?' class="done"':''}><label><input type="checkbox" class="ck" data-act="it" data-id="${esc(x.id)}"${x.done?' checked':''}><span>${esc(x.t)}</span></label></li>`).join('')}</ul>`:''}`},
+  cards:g=>{const d=CARDS[g.id];if(!d)return RV.all(g);const c=d.find(x=>x[0]===rsec['c-'+g.id])||d[0];return `${chips('rcard',d.map(x=>[x[0],x[0],'']),c[0])}<div class="flips${g.id==='it'?' code':''}">${c[1].map(([q,a])=>`<button type="button" class="flip" data-act="flip" aria-expanded="false"><b>${q}</b><span class="q">покажи</span><span class="ans">${a}</span></button>`).join('')}</div>`},
+  books:g=>{const b=books(g.id);return b.length?`<div class="books" style="grid-template-columns:minmax(0,1fr)">${b.map(x=>+x.total>0?bookRow(x):`<div class="bk" data-bk="${esc(x.id)}" style="--c:${col(g.color)}"><div class="bkt"><b>${esc(x.title)}</b><span class="small mute">Колко ${esc(x.unit||'теми')} има?</span></div><input type="number" min="1" data-f="total" id="bt-${esc(x.id)}" placeholder="брой" aria-label="Брой ${esc(x.unit||'теми')}" style="width:5.500em"></div>`).join('')}</div>`:'<p class="mute">Още няма помагала. Добави ги от <a href="#celi">„Цели“</a>.</p>'},
+  timer:g=>{const t=today(),run=T.phase!=='idle',d=minsBy(t,t)[g.id]||0,w=minsBy(weekStart(),t)[g.id]||0;return `<div class="timer" style="--c:${col(run?G(T.g).color:g.color)}"><div class="ring"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="trk" cx="120" cy="120" r="104"/><circle class="arc" id="tarc" cx="120" cy="120" r="104"/></svg><div class="tt"><div class="num" id="tclock">25:00</div><span id="tphase"></span></div></div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn pri" id="rgo" data-act="${run?'tgo':'rgo'}" data-id="${esc(g.id)}">${!run?'Старт':T.paused?'Продължи':'Пауза'}</button>${T.phase==='work'?'<button type="button" class="btn" data-act="tstop">Спри и запиши</button>':''}${T.phase==='break'?'<button type="button" class="btn" data-act="tskip">Край на почивката</button>':''}</div>
+    <div class="row" style="justify-content:center">${[[25,5],[50,10],[90,15]].map(([a,b])=>`<button type="button" class="btn sm" id="ts-${a}" data-act="tset" data-w="${a}" data-b="${b}" aria-pressed="${T.w===a}">${a} мин</button>`).join('')}</div></div>
+    <div class="rst" style="grid-template-columns:1fr 1fr;margin:0"><div><b>${hm(d)}</b>днес</div><div><b>${hm(w)}</b>тази седмица</div></div>
+    <details id="man"><summary>Добави време ръчно</summary><form class="f" data-form="man" style="margin-top:6px"><input type="hidden" id="man-g" value="${esc(g.id)}"><input id="man-m" type="number" min="1" max="600" placeholder="мин" aria-label="Минути" style="width:6.500em"><input id="man-d" type="date" value="${t}" aria-label="Дата"><button class="btn">Запиши</button></form></details>`},
+  path:g=>{const it=items(g.id),cur=it.find(x=>!x.done);return `<ol class="path">${it.map(x=>`<li class="${x.done?'done':x===cur?'cur':''}"><label><input type="checkbox" class="ck" id="i-${esc(x.id)}" data-act="it" data-id="${esc(x.id)}"${x.done?' checked':''}><span>${esc(x.t)}</span></label></li>`).join('')}</ol>${addItem(g,'Нова стъпка')}`},
+  dates:g=>{const m=upcoming().filter(x=>x.g===g.id||!x.g);return `<div class="dts">${m.map(x=>{const d=Math.max(0,diff(today(),x.day));return `<div><b>${d}<small>${d===1?'ден':'дни'}</small></b><span><strong>${esc(x.label)}</strong><br><span class="small">${fmt(x.day)}${x.tbc?' · неуточнена':''}</span></span></div>`}).join('')||'<p class="mute">Няма предстоящи дати.</p>'}</div><p class="small"><a href="#celi">Промени датите</a></p>`},
+  wall:g=>{const it=items(g.id);return `<div class="wall">${it.map(x=>`<label class="dip${x.done?' done':''}"><span>${esc(x.t)}</span><input type="checkbox" class="ck" id="i-${esc(x.id)}" data-act="it" data-id="${esc(x.id)}"${x.done?' checked':''}></label>`).join('')}</div>${addItem(g,'Нов сертификат')}`},
+  cups:()=>{const m=byDay(),h=Math.floor(Object.values(m).reduce((a,b)=>a+b,0)/60),n=c=>Object.values(S[c]).filter(x=>x.done).length;
+    return `<div class="cups">${[['Часове учене',h,[5,25,100]],['Научени теми',n('kon'),[10,50,100]],['Задачи',n('items'),[5,20,40]],['Дни поред',best(m),[3,7,30]],['Тестове',Object.keys(S.res).length,[3,10,25]],['От помагалата',Object.values(S.books).reduce((a,b)=>a+(+b.done||0),0),[10,30,60]]].map(([t,v,l])=>{const k=l.filter(x=>v>=x).length;return `<div class="cup">${cupSvg(k)}<b>${t}: ${v}</b><span>${k===3?'Злато!':`още ${l[k]-v} до ${['бронз','сребро','злато'][k]}`}</span></div>`}).join('')}</div>`},
+  kanban:g=>{const it=items(g.id),st=x=>x.done?2:x.doing?1:0,B=(x,to,l)=>`<button type="button" class="btn sm" data-act="mv" data-id="${esc(x.id)}" data-to="${to}">${l}</button>`;
+    return `<div class="kan">${['За правене','Правя','Готово'].map((t,i)=>{const c=it.filter(x=>st(x)===i);return `<div><h3>${t} ${c.length}</h3>${c.map(x=>`<div class="tk">${esc(x.t)}<div class="row">${i===0?B(x,1,'Започни'):i===1?B(x,2,'Готово')+B(x,0,'Върни'):B(x,1,'Върни')}</div></div>`).join('')}</div>`}).join('')}</div>${addItem(g,'Нова задача или бъг')}`},
+  note:g=>`<textarea id="rnote" data-note="${esc(g.id)}" aria-label="Бележки" placeholder="Идеи, въпроси, какво научи днес…">${esc(g.note||'')}</textarea><p class="small mute">Записва се, щом излезеш от полето.</p>`
 };
+const rview=(g,k)=>{const s=spotsOf(g.id).find(x=>x[0]===k);return `<div class="rvh"><a class="rb sq" id="rback" href="#room-${esc(g.id)}" aria-label="Назад към стаята">${ic('back')}</a><h2>${s?s[1]:'Всичко'}</h2></div><div class="rvb">${RV[k](g)}</div>`};
+const rk=k=>Object.hasOwn(RV,k)?k:'';
+const rpan=(id,k)=>k?rview(G(id),k):rhome(G(id));
+V.room=(id,k)=>{
+  if(!S.goals[id])return `<div class="wrap"><a href="#dnes" class="back">← Към апартамента</a><p class="empty">Тази стая я няма.</p></div>`;
+  const gs=goals(),i=gs.findIndex(x=>x.id===id),at=d=>gs[(i+d+gs.length)%gs.length],lk=(d,n,t)=>`<a class="rb sq" href="#room-${esc(at(d).id)}" aria-label="${t} стая: ${esc(at(d).short||at(d).name)}" title="${esc(at(d).short||at(d).name)}">${ic(n)}</a>`;
+  return `<section class="stage${k?' zoomed':''}" id="stage" data-id="${esc(id)}" data-k="${k}" style="--c:${col(gs[i].color)}"><div class="scene" id="scene"><span data-img="${pic(id,i)}-eye"></span></div>
+   <nav class="rnav"><a class="rb" href="#dnes">${ic('back')}Апартамент</a>${gs.length>1?lk(-1,'back','Предишна')+lk(1,'fwd','Следваща'):''}</nav>
+   ${spotsOf(id).map(([v,l,n,x,y])=>`<a class="sp" href="#room-${esc(id)}/${v}" data-x="${x}" data-y="${y}"><i>${ic(n)}</i>${l}</a>`).join('')}
+   <div class="rpan in" id="rpan">${rpan(id,k)}</div></section>`};
+function roomDraw(){const {id}=rt(),k=rk(rt().k),st=$('#stage');
+  if(!st||st.dataset.id!==id||!S.goals[id]){$('#main').innerHTML=V.room(id,k);return}
+  const p=$('#rpan'),same=st.dataset.k===k,y=p.scrollTop;p.classList.toggle('in',!same);p.innerHTML=rpan(id,k);p.scrollTop=same?y:0;
+  st.dataset.k=k;st.classList.toggle('zoomed',!!k);st.style.setProperty('--c',col(G(id).color))}
+const showChip=()=>document.querySelectorAll('.rvb .chips').forEach(c=>{const a=c.querySelector('[aria-pressed=true]');if(a&&c.scrollWidth>c.clientWidth)c.scrollLeft=a.offsetLeft-c.offsetLeft-(c.clientWidth-a.offsetWidth)/2});
+/* the picture covers the screen; a chosen object moves to the middle of the free part */
+let geo=null;
+function layRoom(){const st=$('#stage');if(!st)return;const W=st.clientWidth,H=st.clientHeight,k=st.dataset.k,p=$('#rpan'),sc=$('#scene'),ph=W<820;
+  const pw=ph?0:k?Math.min(WIDE.includes(k)?760:460,W*.58):372;p.style.width=ph?'':pw+'px';
+  const top=ph?p.offsetTop:H,free=ph?0:pw+16;
+  if(!geo||geo.W!==W||geo.H!==H||geo.id!==st.dataset.id||!k){const h0=ph?Math.max(k?H*.45:top+24,H*.34):H,w=Math.max(W,h0*1.6),h=w/1.6;geo={W,H,id:st.dataset.id,x:W-w,y:(h0-h)*.55,w,h};Object.assign(sc.style,{left:geo.x+'px',top:geo.y+'px',width:w+'px',height:h+'px'})}
+  const s=k&&spotsOf(st.dataset.id).find(q=>q[0]===k);
+  if(k){const vh=ph?top+24:H,z=Math.max(ph?1.15:1.4,vh/geo.h),q=s||[0,0,0,62,45],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dx=clamp((free+W)/2-geo.x-z*geo.w*q[3]/100,W-geo.x-z*geo.w,-geo.x),dy=clamp(vh/2-geo.y-z*geo.h*q[4]/100,vh-geo.y-z*geo.h,-geo.y);sc.style.transform=`translate(${dx}px,${dy}px) scale(${z})`;return}
+  sc.style.transform='';
+  const L=free+(ph?8:14),R=W-8,U=ph?62:70,D=ph?top-8:H-14,b=[...st.querySelectorAll('.sp')].map(e=>{const w=e.offsetWidth,h=e.offsetHeight;return {e,w,h,x:geo.x+geo.w*e.dataset.x/100-w/2,y:geo.y+geo.h*e.dataset.y/100-h/2}});
+  const fit=o=>{o.x=Math.max(L,Math.min(R-o.w,o.x));o.y=Math.max(U,Math.min(D-o.h,o.y))};b.forEach(fit);
+  for(let n=0;n<60;n++){let hit=false;b.forEach((o,i)=>b.slice(i+1).forEach(q=>{const ox=Math.min(o.x+o.w,q.x+q.w)-Math.max(o.x,q.x)+6,oy=Math.min(o.y+o.h,q.y+q.h)-Math.max(o.y,q.y)+6;if(ox>0&&oy>0){hit=true;const up=o.y<=q.y?1:-1;o.y-=up*oy/2;q.y+=up*oy/2;fit(o);fit(q)}}));if(!hit)break}
+  b.forEach(o=>{o.e.style.left=o.x+'px';o.e.style.top=o.y+'px'})}
+addEventListener('resize',layRoom);document.fonts&&document.fonts.ready.then(layRoom);
+addEventListener('keydown',e=>{if(e.key!=='Escape'||view()!=='room'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const {id,k}=rt();location.hash=k?'room-'+id:'dnes'});
+setInterval(()=>{const b=$('#m1');if(!b||!m1End)return;const s=Math.ceil((m1End-Date.now())/1000);if(s<=0){m1End=0;beep(2);b.textContent='Още веднъж'}else b.textContent='Остават '+s+' сек'},250);
 let kSel=ls('mp-ks')||'',kq='',kf=false;
 V.konspekt=()=>{
   const subs=kSubs();
@@ -682,7 +903,8 @@ function draw(){
   const a=document.activeElement,fid=a&&a.id&&a!==document.body?a.id:null,fv=a&&a.tagName!=='BUTTON'&&'value' in a&&a.type!=='checkbox'?a.value:null,sel=a&&a.type==='search'?a.selectionStart:null;
   const open=[...document.querySelectorAll('details[open][id]')].map(d=>d.id);
   const v=view();
-  $('#main').innerHTML=v==='room'?V.room(location.hash.slice(6)):V[v]();
+  if(v==='room')roomDraw();else $('#main').innerHTML=V[v]();
+  document.body.classList.toggle('inroom',!!$('#stage'));
   const cur=v==='room'?'dnes':v;
   document.querySelectorAll('.tabs a').forEach(l=>l.setAttribute('aria-current',l.getAttribute('href')==='#'+cur?'page':'false'));
   const tb=document.querySelector('.tabs'),on=tb.querySelector('[aria-current=page]');if(on&&tb.scrollWidth>tb.clientWidth)tb.scrollLeft=on.offsetLeft-tb.offsetLeft-(tb.clientWidth-on.offsetWidth)/2;
@@ -692,6 +914,7 @@ function draw(){
   const s=$('#roadsvg');if(s){roadRO=new ResizeObserver(drawRoad);roadRO.observe(s)}
   hang();
   paintT();
+  layRoom();showChip();
 }
 
 /* ---------- events ---------- */
@@ -699,7 +922,7 @@ const M=$('#main');
 M.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;const act=b.dataset.act,id=b.dataset.id;
   if(act==='tg'){T.g=T.g===id?'':id;saveT();draw()}
-  else if(act==='tgo'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(er){}
+  else if(act==='tgo'||act==='rgo'){if(act==='rgo'&&T.phase==='idle')T.g=id;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(er){}
     if(T.phase==='idle'){T.phase='work';T.end=Date.now()+T.w*60000;T.paused=false}
     else if(T.paused){T.end=Date.now()+T.left;T.paused=false}
     else{T.left=Math.max(0,T.end-Date.now());T.paused=true}
@@ -708,6 +931,14 @@ M.addEventListener('click',e=>{
   else if(act==='tskip'){T.phase='idle';T.paused=false;saveT();draw()}
   else if(act==='tset'){if(T.phase!=='idle'){toast('Първо спри таймера.');return}T.w=+b.dataset.w;T.b=+b.dataset.b;saveT();draw()}
   else if(act==='q'){qoff++;draw()}
+  else if(act==='rnext'){roff++;draw()}
+  else if(act==='rdone')tickOne(b.dataset.ty,id,true);
+  else if(act==='rsec'){rsec[rt().id]=b.dataset.v;draw()}
+  else if(act==='rcard'){rsec['c-'+rt().id]=b.dataset.v;draw()}
+  else if(act==='flip')b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');
+  else if(act==='talk'){talkI++;m1End=0;draw()}
+  else if(act==='min1'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(er){}m1End=Date.now()+60000}
+  else if(act==='mv'){const x=S.items[id],to=+b.dataset.to;if(x)put('items',id,{...x,done:to===2,doing:to===1,doneAt:to===2?today():null})}
   else if(act==='ks'){kSel=id;ls('mp-ks',id);if(location.hash!=='#konspekt'){e.preventDefault();location.hash='konspekt'}else draw()}
   else if(act==='star'){const x=S.items[id];if(x)put('items',id,{...x,star:!x.star})}
   else if(act==='kstar'){const x=S.kon[id];if(x)put('kon',id,{...x,star:!x.star})}
@@ -731,11 +962,12 @@ M.addEventListener('change',e=>{
   if(el.id==='kf'){kf=el.checked;draw();return}
   if(el.id==='an-h'){ls('mp-hrs',Math.min(80,Math.max(1,Math.round(+el.value)||14)));draw();return}
   if(el.id==='mvf'){const f=el.files[0];if(f)f.text().then(bring);return}
-  if(el.dataset.act==='it'){const x=S.items[el.dataset.id];if(x)put('items',el.dataset.id,{...x,done:el.checked,doneAt:el.checked?today():null});return}
-  if(el.dataset.act==='kd'){const x=S.kon[el.dataset.id];if(x)put('kon',el.dataset.id,{...x,done:el.checked,doneAt:el.checked?today():null});return}
+  if(el.dataset.act==='it'||el.dataset.act==='kd'){tickOne(el.dataset.act,el.dataset.id,el.checked);return}
+  if(el.dataset.note)return;
   const bk=el.closest('[data-bk]');if(bk&&el.dataset.f){const id=bk.dataset.bk,b=S.books[id];if(!b)return;if(el.dataset.f==='title'){const v=el.value.trim();if(v)put('books',id,{...b,title:v})}else{put('books',id,{...b,total:Math.max(0,Math.round(+el.value)||0)})}return}
   const r=el.closest('[data-ms]');if(r&&el.dataset.f){const id=r.dataset.ms,m=S.ms[id];if(!m)return;const v=el.type==='checkbox'?el.checked:el.value.trim();if(el.dataset.f==='day'&&!v)return;if(el.dataset.f==='label'&&!v)return;put('ms',id,{...m,[el.dataset.f]:v})}
 });
+M.addEventListener('focusout',e=>{const id=e.target.dataset.note,g=id&&S.goals[id];if(g&&e.target.isConnected&&e.target.value.trim()!==(g.note||'')){const n={...g,note:e.target.value.trim()};S.goals={...S.goals,[id]:n};cache();wr('set','goals',id,n);toast('Бележката е записана.')}}); /* no redraw here: it would swallow the click that left the field */
 M.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,k=f.dataset.form,val=i=>(document.getElementById(i)?.value||'').trim(),clr=(...ids)=>ids.forEach(i=>{const x=document.getElementById(i);if(x)x.value=''});
   if(k==='item'){const inp=f.querySelector('input');const t=inp.value.trim();if(!t)return;const g=f.dataset.g,mx=Math.max(0,...items(g).map(x=>x.order||0));inp.value='';put('items',uid(),{g,t,done:false,star:false,order:mx+1})}
@@ -749,8 +981,8 @@ M.addEventListener('submit',e=>{
   else if(k==='np'){const fr=val('np-f'),to=val('np-t');if(!fr||!to||toMin(to)<=toMin(fr)){toast('Краят трябва да е след началото.');return}put('plan',uid(),{dow:+val('np-d'),from:fr,to,g:val('np-g'),note:val('np-n')});clr('np-n')}
   else if(k==='nr'){const l=val('nr-l'),ps=parseParts(val('nr-p'));if(!l||!ps.length){toast('Дай име и поне една част, напр. „Reading 72“.');return}put('res',uid(),{g:val('nr-g'),label:l,day:val('nr-d'),parts:ps,note:val('nr-n'),ord:Date.now()});clr('nr-l','nr-p','nr-n')}
 });
-const onRoute=()=>{const h=location.hash.slice(1);if(h.startsWith('room-')){const id=h.slice(5);if(S.goals[id]&&T.phase==='idle'&&T.g!==id){T.g=id;saveT()}}};
-window.addEventListener('hashchange',()=>{onRoute();draw();window.scrollTo(0,0)});
+const onRoute=()=>{const h=location.hash.slice(1);if(h.startsWith('room-')){const id=h.slice(5).split('/')[0];if(S.goals[id]&&T.phase==='idle'&&T.g!==id){T.g=id;saveT()}}};
+window.addEventListener('hashchange',()=>{const st=$('#stage'),was=st&&st.dataset.id;onRoute();if(rt().id!==was)roff=0;draw();window.scrollTo(0,0);const f=view()==='room'&&was===rt().id&&$(rt().k?'#rback':'#rgo');if(f)f.focus({preventScroll:true})});
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();draw()}},60000);
 onRoute();draw();setSync();boot();
 }
